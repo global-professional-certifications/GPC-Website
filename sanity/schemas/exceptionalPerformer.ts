@@ -1,5 +1,12 @@
 import { defineField, defineType } from 'sanity'
 
+const partsLabel = (parts?: string[]) => {
+  const sorted = [...new Set(parts ?? [])].sort()
+  if (sorted.length === 0) return '? parts'
+  if (['1', '2', '3'].every((n) => sorted.includes(n))) return 'All Parts'
+  return `${sorted.length > 1 ? 'Parts' : 'Part'} ${sorted.join(' & ')}`
+}
+
 /**
  * "Some exceptional performances by our candidates".
  *
@@ -22,7 +29,7 @@ export default defineType({
       title: 'Photo',
       type: 'image',
       options: { hotspot: true },
-      description: 'Shown as a circular avatar. Initials are used if left empty.',
+      description: 'Shown as a circular avatar. A placeholder icon is used if left empty.',
     }),
     defineField({
       name: 'certification',
@@ -35,17 +42,26 @@ export default defineType({
     defineField({
       name: 'partsCleared',
       title: 'Parts Cleared',
-      type: 'number',
-      initialValue: 3,
-      validation: (Rule) => Rule.required().integer().min(1).max(10),
-      description: 'Number of exam parts cleared (CIA has 3).',
+      type: 'array',
+      of: [{ type: 'string' }],
+      options: {
+        list: [
+          { title: 'Part 1', value: '1' },
+          { title: 'Part 2', value: '2' },
+          { title: 'Part 3', value: '3' },
+        ],
+        layout: 'grid',
+      },
+      initialValue: ['1', '2', '3'],
+      validation: (Rule) => Rule.required().min(1).unique(),
+      description: 'Tick every part cleared. All three ticked shows "All Parts"; otherwise the card names the parts, e.g. "Parts 1 & 3".',
     }),
     defineField({
       name: 'monthsToClear',
       title: 'Months Taken to Clear All Parts',
       type: 'number',
       validation: (Rule) => Rule.required().min(1).max(36),
-      description: 'Shown as the headline, e.g. "All 3 parts in 4 months". Decimals like 3.5 are allowed.',
+      description: 'Shown as the big "Time to clear" number on the card. Decimals like 3.5 are allowed.',
     }),
     defineField({
       name: 'country',
@@ -95,7 +111,7 @@ export default defineType({
     prepare({ title, certification, parts, months, country, media }) {
       return {
         title: title || 'Unnamed',
-        subtitle: `${certification || ''} · ${parts ?? '?'} parts in ${months ?? '?'} months${country ? ` · ${country}` : ''}`,
+        subtitle: `${certification || ''} · ${partsLabel(parts)} in ${months ?? '?'} months${country ? ` · ${country}` : ''}`,
         media,
       }
     },
