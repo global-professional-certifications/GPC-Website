@@ -1,0 +1,118 @@
+[
+  {
+    "_id": "exceptionalPerformer-kaushik-chandramouli",
+    "_type": "exceptionalPerformer",
+    "order": 1,
+    "name": "Kaushik Chandramouli",
+    "certification": "CIA",
+    "partsCleared": [
+      "1",
+      "2",
+      "3"
+    ],
+    "monthsToClear": 3,
+    "company": "Standard Chartered",
+    "designation": "Business Manager, Bancassurance"
+  },
+  {
+    "_id": "exceptionalPerformer-ashwita-shetty",
+    "_type": "exceptionalPerformer",
+    "order": 2,
+    "name": "Ashwita Shetty",
+    "certification": "CIA",
+    "partsCleared": [
+      "1",
+      "2",
+      "3"
+    ],
+    "monthsToClear": 4,
+    "company": "Citi Bank",
+    "designation": "Vice President - Internal Audit"
+  },
+  {
+    "_id": "exceptionalPerformer-antarika-dutta",
+    "_type": "exceptionalPerformer",
+    "order": 3,
+    "name": "Antarika Dutta",
+    "certification": "CIA",
+    "partsCleared": [
+      "1",
+      "2",
+      "3"
+    ],
+    "monthsToClear": 8,
+    "company": "Wells Fargo",
+    "designation": "Senior Assistant Vice President"
+  },
+  {
+    "_id": "exceptionalPerformer-mohamed-javed-hashim",
+    "_type": "exceptionalPerformer",
+    "order": 4,
+    "name": "Mohamed Javed Hashim",
+    "certification": "CIA",
+    "partsCleared": [
+      "1",
+      "2",
+      "3"
+    ],
+    "monthsToClear": 9,
+    "company": "Boubyan Bank",
+    "designation": "Assistant Manager - IT Audit"
+  },
+  {
+    "_id": "exceptionalPerformer-divya-anchan",
+    "_type": "exceptionalPerformer",
+    "order": 5,
+    "name": "Divya Anchan",
+    "certification": "CIA",
+    "partsCleared": [
+      "1",
+      "3"
+    ],
+    "monthsToClear": 3,
+    "company": "Zutec",
+    "designation": "Project Handover Support"
+  },
+  {
+    "_id": "exceptionalPerformer-harsh-agrawal",
+    "_type": "exceptionalPerformer",
+    "order": 6,
+    "name": "Harsh Agrawal",
+    "certification": "CIA",
+    "partsCleared": [
+      "2",
+      "3"
+    ],
+    "monthsToClear": 4,
+    "company": "BDO India",
+    "designation": "Manager"
+  },
+  {
+    "_id": "exceptionalPerformer-anshi-agrawal",
+    "_type": "exceptionalPerformer",
+    "order": 7,
+    "name": "Anshi Agrawal",
+    "certification": "CIA",
+    "partsCleared": [
+      "2",
+      "3"
+    ],
+    "monthsToClear": 5,
+    "company": "PwC",
+    "designation": "Associate"
+  },
+  {
+    "_id": "exceptionalPerformer-srinivas-vobilisetti",
+    "_type": "exceptionalPerformer",
+    "order": 8,
+    "name": "Srinivas Vobilisetti",
+    "certification": "CIA",
+    "partsCleared": [
+      "1",
+      "2"
+    ],
+    "monthsToClear": 6,
+    "company": "Avolta",
+    "designation": "Group Internal Auditor"
+  }
+]
