@@ -11,7 +11,7 @@ import HeroSection from "./HeroSection";
 import WallOfExcellence from "./WallOfExcellence";
 import { VideoVault, WrittenStories, VoicesOfExcellence } from "./StorySections";
 import MobileGallery from "./MobileGallery";
-// import ExceptionalPerformances from "./ExceptionalPerformances"; // paused, see below
+import ExceptionalPerformances from "./ExceptionalPerformances";
 import GlobalCandidates from "./GlobalCandidates";
 import testimonialCover from "../../assets/home/testimonial-cover.webp";
 import type { ComponentProps } from '../../types/cms';
@@ -25,6 +25,7 @@ export default function SuccessStories({
     stories: serverStories = [],
     wallEntries: serverWallEntries = [],
     globalCandidates = [],
+    exceptionalPerformers = [],
     generatedAt,
 }: ComponentProps) {
     // All five pieces arrive from app/(site)/success/page.tsx, fetched on the
@@ -116,8 +117,7 @@ export default function SuccessStories({
 
             <GlobalCandidates candidates={globalCandidates} settings={pageSettings} />
 
-            {/* Exceptional Performances: hidden for now, will be picked up again later. */}
-            {/* <ExceptionalPerformances /> */}
+            <ExceptionalPerformances performers={exceptionalPerformers} settings={pageSettings} />
 
             <WallOfExcellence
                 stories={allStories}

@@ -384,17 +384,17 @@ export const structure: StructureResolver = (S, context) => {
                                             .defaultOrdering([{ field: 'order', direction: 'asc' }])
                                     ),
 
-                                // Exceptional Performances: hidden for now, section is paused.
-                                // S.listItem()
-                                //     .title('Exceptional Performances')
-                                //     .icon(() => '⚡')
-                                //     .id('exceptional-performances')
-                                //     .schemaType('exceptionalPerformer')
-                                //     .child(
-                                //         S.documentTypeList('exceptionalPerformer')
-                                //             .title('Exceptional Performances')
-                                //             .defaultOrdering([{ field: 'order', direction: 'asc' }])
-                                //     ),
+                                // ─── Exceptional Performances (fast-track achievers on /success) ───
+                                S.listItem()
+                                    .title('Exceptional Performances')
+                                    .icon(() => '⚡')
+                                    .id('exceptional-performances')
+                                    .schemaType('exceptionalPerformer')
+                                    .child(
+                                        S.documentTypeList('exceptionalPerformer')
+                                            .title('Exceptional Performances')
+                                            .defaultOrdering([{ field: 'order', direction: 'asc' }])
+                                    ),
                             ])
                     )
                 ),
