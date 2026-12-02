@@ -1,6 +1,8 @@
 /** @type {import('tailwindcss').Config} */
 
-const { fontFamily } = require("tailwindcss/defaultTheme");
+import defaultTheme from "tailwindcss/defaultTheme.js";
+
+const { fontFamily } = defaultTheme;
 
 export default {
   content: [
