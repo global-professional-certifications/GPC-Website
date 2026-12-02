@@ -1,0 +1,86 @@
+import type { LocationPageContent, Table } from './types';
+
+/**
+ * Checks a location page against the marketing brief's rules. Returns a list
+ * of problems (empty when the page is valid). Called from generateStaticParams,
+ * so a page that breaks the brief fails the build instead of going live.
+ *
+ * Lengths count every character, including spaces and punctuation, as the
+ * brief requires.
+ */
+
+const words = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
+const plain = (s: string) => s.replace(/\*/g, '');
+
+const tableText = (t: Table) => [...t.columns, ...t.rows.flat()];
+
+/** Every piece of text a visitor can read on the page. */
+export const visibleText = (p: LocationPageContent): string[] => [
+    p.hero.h1, p.hero.intro, p.hero.cta,
+    p.whatIs.heading, p.whatIs.paragraph,
+    p.fit.heading, p.fit.intro ?? '', ...p.fit.bullets, p.fit.cta,
+    p.eligibility.heading, p.eligibility.intro, ...tableText(p.eligibility.table), p.eligibility.note ?? '',
+    p.whyNotGeneric.heading, ...p.whyNotGeneric.paragraphs,
+    p.accreditation.heading, p.accreditation.paragraph, p.accreditation.whyItMatters,
+    p.syllabus.heading, p.syllabus.intro ?? '', ...p.syllabus.parts.flatMap(x => [x.title, ...x.bullets]), p.syllabus.cta,
+    p.preparation.heading, p.preparation.intro ?? '', ...p.preparation.points.flatMap(x => [x.title, x.text]), p.preparation.cta,
+    p.salary.heading, p.salary.intro ?? '', ...tableText(p.salary.table), p.salary.note ?? '',
+    p.examStructure.heading, p.examStructure.intro ?? '', ...tableText(p.examStructure.table), ...(p.examStructure.notes ?? []),
+    p.cost.heading, p.cost.intro ?? '', ...tableText(p.cost.table), ...(p.cost.notes ?? []),
+    p.comparison.heading, p.comparison.intro ?? '', ...tableText(p.comparison.table), p.comparison.verdict,
+    p.whyGpc.heading, ...p.whyGpc.points.flatMap(x => [x.title, x.text]),
+    p.enquiry.heading, p.enquiry.paragraph,
+    p.testimonials.heading, p.testimonials.paragraph ?? '',
+    p.finalCta.heading, p.finalCta.paragraph, p.finalCta.cta,
+    ...p.faqs.flatMap(f => [f.question, f.answer]),
+].map(plain);
+
+const countOccurrences = (haystack: string, needle: string) => {
+    const h = haystack.toLowerCase();
+    const n = needle.toLowerCase();
+    let count = 0;
+    for (let i = h.indexOf(n); i !== -1; i = h.indexOf(n, i + n.length)) count++;
+    return count;
+};
+
+export function validateLocationPage(p: LocationPageContent): string[] {
+    const errors: string[] = [];
+    const between = (label: string, value: number, min: number, max: number, unit: string) => {
+        if (value < min || value > max) errors.push(`${label}: ${value} ${unit} (needs ${min}–${max})`);
+    };
+    const exactly = (label: string, value: number, n: number) => {
+        if (value !== n) errors.push(`${label}: has ${value} (needs ${n})`);
+    };
+    const tableShape = (label: string, t: Table) => {
+        t.rows.forEach((r, i) => {
+            if (r.length !== t.columns.length) errors.push(`${label} row ${i + 1}: ${r.length} cells for ${t.columns.length} columns`);
+        });
+    };
+
+    between('hero.h1', words(plain(p.hero.h1)), 8, 10, 'words');
+    between('hero.intro', p.hero.intro.length, 350, 360, 'characters');
+    between('whatIs.paragraph', words(p.whatIs.paragraph), 20, 25, 'words');
+    if (p.fit.bullets.length < 3) errors.push('fit.bullets: needs at least 3 bullet points');
+    between('eligibility.intro', words(p.eligibility.intro), 18, 22, 'words (brief: ~20)');
+    between('whyNotGeneric.paragraphs', p.whyNotGeneric.paragraphs.length, 2, 4, 'paragraphs');
+    between('accreditation.paragraph', p.accreditation.paragraph.length, 350, 360, 'characters');
+    exactly('preparation.points', p.preparation.points.length, 6);
+    exactly('whyGpc.points', p.whyGpc.points.length, 6);
+    between('finalCta.paragraph', p.finalCta.paragraph.length, 160, 170, 'characters');
+    exactly('faqs', p.faqs.length, 10);
+
+    tableShape('eligibility.table', p.eligibility.table);
+    tableShape('salary.table', p.salary.table);
+    tableShape('examStructure.table', p.examStructure.table);
+    tableShape('cost.table', p.cost.table);
+    tableShape('comparison.table', p.comparison.table);
+
+    // Brief: "Use every target keyword naturally at least 2 times".
+    const text = visibleText(p).join('\n');
+    for (const kw of p.seo.keywords) {
+        const n = countOccurrences(text, kw);
+        if (n < 2) errors.push(`keyword "${kw}": used ${n} time(s) (needs at least 2)`);
+    }
+
+    return errors;
+}

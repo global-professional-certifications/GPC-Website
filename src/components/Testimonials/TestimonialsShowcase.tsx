@@ -9,7 +9,12 @@ import wajihaTestimonial from "../../assets/Wajiha-Ansari.png";
 import ramakrishnaTestimonial from "../../assets/Ramakrishna-Mude.jpeg";
 import unmeshTestimonial from "../../assets/Unmesh-Upadhye.webp";
 
-const testimonials = [
+/**
+ * Shared with the location pages (src/components/Locations), which show
+ * learners from the page's country first. `country` is set only where the
+ * learner's title names where they work.
+ */
+export const testimonials: { quote: string; name: string; title: string; image: string; country?: string }[] = [
     {
         quote: "Highly recommend Arpit Garg's CIA Challenge Exam Prep Course - his clarity, passion, and expertise simplify complex topics and keep you focused, disciplined, and confident throughout.",
         name: "Pinky Agarwal",
@@ -32,12 +37,14 @@ const testimonials = [
         quote: "Arpit Garg's CIA Crash Course was a game-changer. His intuitive teaching and mentorship built my confidence. The LMS flexibility and weekend sessions made learning achievable and inspiring.",
         name: "Wajiha Ansari",
         title: "Auditor, Grant Thornton Bahrain",
+        country: "Bahrain",
         image: wajihaTestimonial,
     },
     {
         quote: "I owe my CIA Challenge Exam success to Arpit Garg's exceptional guidance. His clarity, structure, and topic-wise MCQs built my confidence. Truly grateful for his mentorship highly recommended!",
         name: "Ramakrishna Mude",
         title: "Head of Technology Audit, Digital Bank in Abu Dhabi",
+        country: "UAE",
         image: ramakrishnaTestimonial,
     },
     {

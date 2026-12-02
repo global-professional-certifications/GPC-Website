@@ -1,3 +1,7 @@
+'use client';
+
+// Client component: mobile pagination keeps state. Also rendered from the
+// server-side location pages (src/components/Locations/LocationPage.tsx).
 import React, { useState } from 'react';
 import { Link } from '../routing';
 import { urlFor } from '../../lib/sanity/imageBuilder';
@@ -101,7 +105,7 @@ const FullCard = ({ p, hasQuotes }: { p: CmsData; hasQuotes: boolean }) => {
                     <p className="text-[#5B21B6] text-4xl xl:text-[44px] font-bold leading-none tabular-nums">{p.monthsToClear}</p>
                 </div>
                 <div className="mt-2.5 flex items-center justify-between gap-3 text-[11px] font-semibold uppercase tracking-[0.14em]">
-                    <span className="text-gray-500">Cleared in</span>
+                    <span className="text-gray-500">Completed in</span>
                     <span className="text-[#5B21B6]/70">{monthsLabel(p.monthsToClear)}</span>
                 </div>
             </div>
