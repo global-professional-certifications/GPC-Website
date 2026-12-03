@@ -61,7 +61,7 @@ export interface LocationPageContent {
     /** Why this certification over a generic audit course: 2–4 short paragraphs. */
     whyNotGeneric: { heading: string; paragraphs: string[] };
 
-    /** IIA + Gleim association: paragraph 350–360 characters, then "why it matters". */
+    /** GPC's accreditation for the course (CIA: IIA + Gleim; IAP: IIA; CISA: ISACA ATO): paragraph 350–360 characters, then "why it matters". */
     accreditation: { heading: string; paragraph: string; whyItMatters: string };
 
     /** Syllabus: one block per exam part, with bullets, then an enrolment CTA. */
@@ -85,7 +85,7 @@ export interface LocationPageContent {
     /** Why choose GPC: 6 points with sub-headings. */
     whyGpc: { heading: string; points: TitledText[] };
 
-    /** Inline enquiry form section. */
+    /** Enquiry section: heading and paragraph, with a "Get Started" button to the contact page form. */
     enquiry: { heading: string; paragraph: string };
 
     /** Testimonials heading + short line. */

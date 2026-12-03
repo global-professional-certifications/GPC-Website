@@ -168,8 +168,8 @@ export default function ContactUs() {
                 </div>
             </section>
 
-            {/* ───── SECTION 3: Enquiry Form ───── */}
-            <section className="py-16 lg:py-24 bg-gray-50">
+            {/* ───── SECTION 3: Enquiry Form ───── (location pages link to #enquiry-form) */}
+            <section id="enquiry-form" className="py-16 lg:py-24 bg-gray-50 scroll-mt-24">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
                     {/* Heading */}
