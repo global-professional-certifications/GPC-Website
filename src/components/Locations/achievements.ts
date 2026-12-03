@@ -1,6 +1,8 @@
 import type { CourseCode } from '../../content/locations/types';
 import iiaAward from '../../assets/home/gpc-iia-award.webp';
 import ciaAchievers from '../../assets/home/cia-achievers-opt.webp';
+import isacaAccreditation from '../../assets/home/isaca-accreditation.webp';
+import isacaPartnership from '../../assets/home/isaca-gpc-partnership.webp';
 
 /*
  * Real recognition and results shown on location pages, per course.
@@ -10,9 +12,11 @@ import ciaAchievers from '../../assets/home/cia-achievers-opt.webp';
  * (IIARecognitionSection.tsx) and the CIA achievers collage (Home.tsx). Keep
  * it that way: no stock photos, no figures without a source.
  *
- * CISA and IAP get their own entries when those pages are written (e.g. the
- * ISACA partnership photo for CISA). A course without an entry simply renders
- * without the photo hero and achievements section.
+ * CISA uses the ISACA Accredited Training Organization photos and claim
+ * (ISACAAccreditationSection.tsx, DubaiCisaLandingPage.tsx). IAP uses the IIA
+ * award: GPC is an IIA India Authorized Learning Partner for CIA and IAP
+ * (Iap.tsx). The CIA-only "200+ CIAs" figure stays off the IAP entry. A
+ * course without an entry renders without the photo hero and this section.
  */
 
 export interface Photo {
@@ -29,6 +33,8 @@ export interface CourseAchievements {
     highlights: { value: string; label: string }[];
     /** With several photos the first is shown wider on desktop; a single photo is centred. */
     photos: Photo[];
+    /** Show a single photo beside the highlights (stacked on the left) instead of full width below them. */
+    photoBeside?: boolean;
 }
 
 const IIA_AWARD: Photo = {
@@ -57,5 +63,40 @@ export const ACHIEVEMENTS: Partial<Record<CourseCode, CourseAchievements>> = {
                 height: 506,
             },
         ],
+    },
+    cisa: {
+        heroImage: {
+            src: isacaAccreditation,
+            alt: 'GPC team with the ISACA representative at the ISACA accreditation meeting',
+            caption: 'GPC recognised by ISACA as an Accredited Training Organization',
+            width: 1100,
+            height: 772,
+        },
+        heading: 'Accredited by *ISACA*, Mentored by a CISA',
+        highlights: [
+            { value: 'ISACA', label: 'Accredited Training Organization for CISA preparation' },
+            { value: 'CA, CIA, CISA', label: 'Credentials of Arpit Garg, the mentor behind our CISA programme' },
+            { value: '1,500+', label: 'professionals mentored by Arpit Garg' },
+        ],
+        photos: [
+            {
+                src: isacaPartnership,
+                alt: "ISACA and GPC representatives marking GPC's accreditation as an ISACA Accredited Training Organization",
+                caption: "Marking GPC's accreditation as an ISACA Accredited Training Organization",
+                width: 1100,
+                height: 772,
+            },
+        ],
+        photoBeside: true,
+    },
+    iap: {
+        heroImage: IIA_AWARD,
+        heading: 'Learn the IIA Route with an *IIA Learning Partner*',
+        highlights: [
+            { value: 'IIA India', label: 'Authorized Learning Partner for CIA and IAP preparation' },
+            { value: 'Shining Star', label: 'Best Performing Learning Partner, The IIA India (Delhi Branch), 2026' },
+            { value: '1,500+', label: 'professionals mentored by Arpit Garg' },
+        ],
+        photos: [],
     },
 };

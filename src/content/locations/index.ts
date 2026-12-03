@@ -1,6 +1,13 @@
 import type { CourseCode, LocationPageContent } from './types';
 import { validateLocationPage } from './validate';
 import ciaUae from './pages/cia-uae';
+import ciaSaudiArabia from './pages/cia-saudi-arabia';
+import ciaQatar from './pages/cia-qatar';
+import ciaKuwait from './pages/cia-kuwait';
+import ciaOman from './pages/cia-oman';
+import ciaBahrain from './pages/cia-bahrain';
+import cisaUae from './pages/cisa-uae';
+import iapUae from './pages/iap-uae';
 
 /**
  * Every published location page. Add a page by creating its file in ./pages
@@ -9,6 +16,13 @@ import ciaUae from './pages/cia-uae';
  */
 export const locationPages: LocationPageContent[] = [
     ciaUae,
+    ciaSaudiArabia,
+    ciaQatar,
+    ciaKuwait,
+    ciaOman,
+    ciaBahrain,
+    cisaUae,
+    iapUae,
 ];
 
 export const getLocationPage = (slug: string) => locationPages.find(p => p.slug === slug);

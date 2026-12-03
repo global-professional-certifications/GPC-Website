@@ -5,10 +5,10 @@ import StatsBar from '../Stats/StatsBar';
 import MentorShowcase from '../About/MentorShowcase';
 import GoogleReviews from '../GoogleReviews/GoogleReviews';
 import { testimonials } from '../Testimonials/TestimonialsShowcase';
+import { cisaTestimonials } from '../Testimonials/cisaTestimonials';
 import { SchemaMarkup, getFAQSchema } from '../Schema';
 import { BASE_URL } from '../Schema/schemas';
 import ExceptionalPerformances from '../SuccessStories/ExceptionalPerformances';
-import LocationEnquiryForm from './LocationEnquiryForm';
 import { ACHIEVEMENTS } from './achievements';
 import { AccentText, CtaLink, DataTable, Lead, Notes, Section, SectionHeading, Sources } from './ui';
 import { COURSE_NAMES, locationPages } from '../../content/locations';
@@ -20,7 +20,8 @@ import type { CmsList } from '../../types/cms';
  * ("GPC Middle-East Locations"); all copy comes from src/content/locations.
  */
 
-const ENQUIRE_HREF = '#enquire';
+// Enquiries go to the form on the contact page; location pages carry no form of their own.
+const ENQUIRE_HREF = '/contact#enquiry-form';
 const WHATSAPP_NUMBER = '918736083099';
 
 // Enrolment pages exist for CIA and CISA; IAP enrolment goes through the enquiry form.
@@ -34,6 +35,21 @@ function LeadInLabel({ text }: { text: string }) {
     if (!m) return <>{text}</>;
     return <><strong className="font-semibold text-gray-900">{m[1]}</strong> {m[2]}</>;
 }
+
+interface LocationTestimonial { quote: string; name: string; title: string; image?: string; country?: string }
+
+/*
+ * CISA pages show CISA learners. CIA and IAP pages show the CIA learners from
+ * the homepage showcase: the site has no IAP testimonials yet, so IAP copy
+ * must not present these as IAP learners.
+ */
+const TESTIMONIALS_BY_COURSE: Record<string, LocationTestimonial[]> = {
+    cia: testimonials,
+    iap: testimonials,
+    cisa: cisaTestimonials.map(t => ({ quote: t.quote, name: t.author, title: `${t.role}, ${t.companyname}`, country: t.country })),
+};
+
+const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
 
 const courseSchema = (p: LocationPageContent) => ({
     '@context': 'https://schema.org',
@@ -54,7 +70,7 @@ export default function LocationPage({ page, exceptionalPerformers = [] }: { pag
     const course = COURSE_NAMES[page.course];
     const achievements = ACHIEVEMENTS[page.course];
 
-    const localFirst = [...testimonials].sort((a, b) => Number(b.country === page.country) - Number(a.country === page.country)).slice(0, 3);
+    const localFirst = [...TESTIMONIALS_BY_COURSE[page.course]].sort((a, b) => Number(b.country === page.country) - Number(a.country === page.country)).slice(0, 3);
 
     const related = locationPages.filter(p => p.slug !== page.slug && (p.course === page.course || p.country === page.country));
 
@@ -143,7 +159,7 @@ export default function LocationPage({ page, exceptionalPerformers = [] }: { pag
                 </div>
             </Section>
 
-            {/* IIA + Gleim */}
+            {/* Accreditation: IIA + Gleim (CIA, IAP) or ISACA (CISA) */}
             <Section tone="white">
                 <div className="grid gap-8 md:grid-cols-2 md:items-start">
                     <div>
@@ -160,25 +176,47 @@ export default function LocationPage({ page, exceptionalPerformers = [] }: { pag
 
             {/* Recognition and results: real awards, photos and published GPC figures */}
             {achievements && (
-                // White, like the IIA + Gleim section above: the two read as one block.
+                // White, like the accreditation section above: the two read as one block.
                 <Section tone="white" className="pt-0 md:pt-0">
                     <SectionHeading text={achievements.heading} center />
-                    <div className="mt-10 grid gap-4 md:grid-cols-3">
-                        {achievements.highlights.map(h => (
-                            <div key={h.value} className="rounded-2xl bg-white p-6 border border-gray-200 shadow-sm text-center">
-                                <p className="text-3xl md:text-4xl font-bold text-brand-purple">{h.value}</p>
-                                <p className="mt-2 text-sm text-gray-600 leading-relaxed">{h.label}</p>
+                    {achievements.photoBeside && achievements.photos.length === 1 ? (
+                        // Highlights stacked on the left, the one photo at half width on the right.
+                        <div className="mt-10 grid gap-6 lg:grid-cols-2 lg:items-center">
+                            <div className="grid gap-4">
+                                {achievements.highlights.map(h => (
+                                    <div key={h.value} className="flex items-center gap-5 rounded-2xl bg-white p-5 border border-gray-200 shadow-sm">
+                                        <p className="w-40 shrink-0 text-2xl font-bold text-brand-purple">{h.value}</p>
+                                        <p className="text-sm text-gray-600 leading-relaxed">{h.label}</p>
+                                    </div>
+                                ))}
                             </div>
-                        ))}
-                    </div>
-                    <div className={achievements.photos.length > 1 ? 'mt-8 grid gap-5 md:grid-cols-5 md:items-start' : 'mt-8 max-w-4xl mx-auto'}>
-                        {achievements.photos.map((ph, i) => (
-                            <figure key={ph.src} className={`overflow-hidden rounded-2xl bg-white border border-gray-200 shadow-sm ${achievements.photos.length > 1 ? (i === 0 ? 'md:col-span-3' : 'md:col-span-2') : ''}`}>
-                                <img src={ph.src} alt={ph.alt} width={ph.width} height={ph.height} loading="lazy" className="w-full h-auto" />
-                                <figcaption className="px-4 py-3 text-xs md:text-sm text-gray-600">{ph.caption}</figcaption>
+                            <figure className="mx-auto w-full max-w-xl overflow-hidden rounded-2xl bg-white border border-gray-200 shadow-sm">
+                                <img src={achievements.photos[0].src} alt={achievements.photos[0].alt} width={achievements.photos[0].width} height={achievements.photos[0].height} loading="lazy" className="w-full h-auto" />
+                                <figcaption className="px-4 py-3 text-xs md:text-sm text-gray-600">{achievements.photos[0].caption}</figcaption>
                             </figure>
-                        ))}
-                    </div>
+                        </div>
+                    ) : (
+                        <>
+                            <div className="mt-10 grid gap-4 md:grid-cols-3">
+                                {achievements.highlights.map(h => (
+                                    <div key={h.value} className="rounded-2xl bg-white p-6 border border-gray-200 shadow-sm text-center">
+                                        <p className="text-3xl md:text-4xl font-bold text-brand-purple">{h.value}</p>
+                                        <p className="mt-2 text-sm text-gray-600 leading-relaxed">{h.label}</p>
+                                    </div>
+                                ))}
+                            </div>
+                            {achievements.photos.length > 0 && (
+                                <div className={achievements.photos.length > 1 ? 'mt-8 grid gap-5 md:grid-cols-5 md:items-start' : 'mt-8 max-w-4xl mx-auto'}>
+                                    {achievements.photos.map((ph, i) => (
+                                        <figure key={ph.src} className={`overflow-hidden rounded-2xl bg-white border border-gray-200 shadow-sm ${achievements.photos.length > 1 ? (i === 0 ? 'md:col-span-3' : 'md:col-span-2') : ''}`}>
+                                            <img src={ph.src} alt={ph.alt} width={ph.width} height={ph.height} loading="lazy" className="w-full h-auto" />
+                                            <figcaption className="px-4 py-3 text-xs md:text-sm text-gray-600">{ph.caption}</figcaption>
+                                        </figure>
+                                    ))}
+                                </div>
+                            )}
+                        </>
+                    )}
                 </Section>
             )}
 
@@ -289,15 +327,13 @@ export default function LocationPage({ page, exceptionalPerformers = [] }: { pag
                 </div>
             </Section>
 
-            {/* Enquiry form */}
+            {/* Enquiry: sends visitors to the contact page form */}
             <Section id="enquire" tone="white">
-                <div className="grid gap-8 md:grid-cols-5 md:items-start">
-                    <div className="md:col-span-2">
-                        <SectionHeading text={page.enquiry.heading} />
-                        <Lead className="mt-4">{page.enquiry.paragraph}</Lead>
-                    </div>
-                    <div className="md:col-span-3">
-                        <LocationEnquiryForm course={page.course} countryCode={page.countryCode} />
+                <div className="max-w-3xl mx-auto text-center">
+                    <SectionHeading text={page.enquiry.heading} center />
+                    <Lead className="mt-4 text-center">{page.enquiry.paragraph}</Lead>
+                    <div className="mt-8">
+                        <CtaLink href={ENQUIRE_HREF} variant="primary">Get Started</CtaLink>
                     </div>
                 </div>
             </Section>
@@ -317,7 +353,11 @@ export default function LocationPage({ page, exceptionalPerformers = [] }: { pag
                         <figure key={t.name} className="flex flex-col justify-between rounded-2xl bg-white p-6 border border-gray-200 shadow-sm">
                             <blockquote className="text-sm md:text-base text-gray-800 leading-relaxed">“{t.quote}”</blockquote>
                             <figcaption className="mt-6 flex items-center gap-3 border-t border-gray-100 pt-5">
-                                <img src={t.image} alt={t.name} loading="lazy" width="48" height="48" className="h-12 w-12 rounded-full object-cover border-2 border-brand-blue" />
+                                {t.image ? (
+                                    <img src={t.image} alt={t.name} loading="lazy" width="48" height="48" className="h-12 w-12 rounded-full object-cover border-2 border-brand-blue" />
+                                ) : (
+                                    <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-blue text-sm font-semibold text-white">{initials(t.name)}</span>
+                                )}
                                 <div>
                                     <p className="text-sm font-semibold text-gray-900">{t.name}</p>
                                     <p className="text-xs text-gray-600">{t.title}</p>

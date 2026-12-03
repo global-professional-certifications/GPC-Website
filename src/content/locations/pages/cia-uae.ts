@@ -270,7 +270,7 @@ const ciaUae: LocationPageContent = {
         },
         {
             question: 'What are the CIA course fees in UAE at GPC?',
-            answer: 'Our programme fee depends on the batch and the parts you need, so our advisors share the current CIA course fees in UAE together with what is included: live classes, Gleim material and mentor support. Use the enquiry form on this page to request it.',
+            answer: 'Our programme fee depends on the batch and the parts you need, so our advisors share the current CIA course fees in UAE together with what is included: live classes, Gleim material and mentor support. Use the Get Started button on this page to request it.',
         },
         {
             question: 'Can I take the CIA exam online from the UAE?',
