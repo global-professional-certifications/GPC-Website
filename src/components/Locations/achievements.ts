@@ -15,7 +15,7 @@ import isacaPartnership from '../../assets/home/isaca-gpc-partnership.webp';
  * CISA uses the ISACA Accredited Training Organization photos and claim
  * (ISACAAccreditationSection.tsx, DubaiCisaLandingPage.tsx). IAP uses the IIA
  * award: GPC is an IIA India Authorized Learning Partner for CIA and IAP
- * (Iap.tsx). The CIA-only "200+ CIAs" figure stays off the IAP entry. A
+ * (Iap.tsx), but the IAP page carries no CIA imagery or CIA-only figures. A
  * course without an entry renders without the photo hero and this section.
  */
 
@@ -28,7 +28,8 @@ export interface Photo {
 }
 
 export interface CourseAchievements {
-    heroImage: Photo;
+    /** Optional: without it the hero is centred text only. */
+    heroImage?: Photo;
     heading: string;
     highlights: { value: string; label: string }[];
     /** With several photos the first is shown wider on desktop; a single photo is centred. */
@@ -90,7 +91,7 @@ export const ACHIEVEMENTS: Partial<Record<CourseCode, CourseAchievements>> = {
         photoBeside: true,
     },
     iap: {
-        heroImage: IIA_AWARD,
+        // No hero photo: the IIA award photo is CIA imagery and must not appear on IAP pages.
         heading: 'Learn the IIA Route with an *IIA Learning Partner*',
         highlights: [
             { value: 'IIA India', label: 'Authorized Learning Partner for CIA and IAP preparation' },
