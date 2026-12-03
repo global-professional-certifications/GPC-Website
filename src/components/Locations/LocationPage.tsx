@@ -69,6 +69,7 @@ const courseSchema = (p: LocationPageContent) => ({
 export default function LocationPage({ page, exceptionalPerformers = [] }: { page: LocationPageContent; exceptionalPerformers?: CmsList }) {
     const course = COURSE_NAMES[page.course];
     const achievements = ACHIEVEMENTS[page.course];
+    const heroImage = achievements?.heroImage;
 
     const localFirst = [...TESTIMONIALS_BY_COURSE[page.course]].sort((a, b) => Number(b.country === page.country) - Number(a.country === page.country)).slice(0, 3);
 
@@ -81,29 +82,29 @@ export default function LocationPage({ page, exceptionalPerformers = [] }: { pag
             {/* Hero + statistics */}
             <div className="relative">
                 <header className="bg-brand-blue px-4 md:px-8 pt-14 md:pt-20 pb-24 md:pb-32">
-                    <div className={`max-w-6xl mx-auto grid gap-10 items-center ${achievements ? 'lg:grid-cols-[1.15fr_1fr]' : ''}`}>
-                        <div className={achievements ? 'text-center lg:text-left' : 'max-w-4xl mx-auto text-center'}>
+                    <div className={`max-w-6xl mx-auto grid gap-10 items-center ${heroImage ? 'lg:grid-cols-[1.15fr_1fr]' : ''}`}>
+                        <div className={heroImage ? 'text-center lg:text-left' : 'max-w-4xl mx-auto text-center'}>
                             <h1 className="text-3xl md:text-5xl font-bold leading-tight text-white">
                                 <AccentText text={page.hero.h1} dark />
                             </h1>
                             <p className="mt-6 text-sm md:text-lg leading-relaxed text-gray-200 text-pretty">{page.hero.intro}</p>
-                            <div className={`mt-8 flex ${achievements ? 'justify-center lg:justify-start' : 'justify-center'}`}>
+                            <div className={`mt-8 flex ${heroImage ? 'justify-center lg:justify-start' : 'justify-center'}`}>
                                 <CtaLink href={ENQUIRE_HREF} variant="primary">{page.hero.cta}</CtaLink>
                             </div>
                         </div>
-                        {achievements && (
+                        {heroImage && (
                             <figure className="mx-auto w-full max-w-md lg:max-w-none">
                                 <div className="rounded-2xl bg-white/10 p-2 ring-1 ring-white/20 backdrop-blur-sm">
                                     <img
-                                        src={achievements.heroImage.src}
-                                        alt={achievements.heroImage.alt}
-                                        width={achievements.heroImage.width}
-                                        height={achievements.heroImage.height}
+                                        src={heroImage.src}
+                                        alt={heroImage.alt}
+                                        width={heroImage.width}
+                                        height={heroImage.height}
                                         fetchPriority="high"
                                         className="w-full h-auto rounded-xl"
                                     />
                                 </div>
-                                <figcaption className="mt-3 text-center text-xs md:text-sm text-gray-300">{achievements.heroImage.caption}</figcaption>
+                                <figcaption className="mt-3 text-center text-xs md:text-sm text-gray-300">{heroImage.caption}</figcaption>
                             </figure>
                         )}
                     </div>
