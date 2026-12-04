@@ -32,3 +32,4 @@ User-agent: CCBot
 Allow: /
 
 Sitemap: https://globalprofessionalcertifications.com/sitemap.xml
+Sitemap: https://globalprofessionalcertifications.com/locations/sitemap.xml

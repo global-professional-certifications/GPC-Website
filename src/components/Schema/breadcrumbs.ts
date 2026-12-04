@@ -40,6 +40,7 @@ const routeNamesMap = {
     'privacy': 'Privacy Policy',
     'refund': 'Refund Policy',
     'our-journey': 'Our Journey',
+    'locations': 'Locations',
     'studio': 'Sanity Studio'
 };
 
