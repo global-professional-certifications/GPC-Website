@@ -71,12 +71,12 @@ const ciaSaudiArabia: LocationPageContent = {
     },
 
     whatIs: {
-        heading: 'The *CIA Designation* in Brief',
+        heading: 'Overview of the *CIA certification*',
         paragraph: 'The CIA, awarded by The IIA, is the global certification built for internal auditors, earned by passing three exams on fundamentals, engagements and audit leadership.',
     },
 
     fit: {
-        heading: 'Who Gains Most from the *CIA* in the Kingdom?',
+        heading: 'Is the *CIA* Right for You in the Saudi Arabia?',
         intro: 'CIA training in Saudi Arabia pays back fastest when your job already sits inside one of the Kingdom’s audit mandates. You are a strong candidate if:',
         bullets: [
             'You work at a company listed on the Saudi Exchange, where the CMA turned the internal audit unit, the internal audit plan and the internal audit report from guidance into requirements on 1 January 2024.',
@@ -91,7 +91,7 @@ const ciaSaudiArabia: LocationPageContent = {
     },
 
     eligibility: {
-        heading: 'Can You Sit the *CIA*? Eligibility for Saudi Candidates',
+        heading: 'Requirements for *CIA Eligibility* in Saudi Arabia',
         intro: 'Saudi applicants follow The IIA’s worldwide rules: your degree sets the experience you need, and some professional credentials shorten the path.',
         table: {
             columns: ['Your background', 'Experience needed', 'Exams you take'],
@@ -109,7 +109,7 @@ const ciaSaudiArabia: LocationPageContent = {
     },
 
     whyNotGeneric: {
-        heading: 'Why a Short Audit Workshop Is *Not Enough* Here',
+        heading: 'Any Generic Audit Course Vs *CIA Course*',
         paragraphs: [
             'Until 2024, the internal audit articles of the CMA’s Corporate Governance Regulations were guidance. They are now mandatory, so audit committees of listed companies have to show a working unit, an approved plan and a formal report. That raises the question every committee asks: who on the team is trained to IIA standards?',
             'Banks face a sharper test. SAMA expects an independent external evaluation of the internal audit function at least once every five years, and those reviews measure the function against the Global Internal Audit Standards. The CIA is examined on exactly those standards, while an attendance certificate is not examined at all.',
@@ -124,7 +124,7 @@ const ciaSaudiArabia: LocationPageContent = {
     },
 
     syllabus: {
-        heading: 'Inside the 2025 *CIA Syllabus*',
+        heading: 'Inside the Latest *CIA Syllabus*',
         intro: 'The English exam has followed the syllabus aligned to the Global Internal Audit Standards since 2025, and the Arabic exam switches to it on 28 December 2026. A CIA certification course Saudi Arabia candidates enrol in should therefore teach this version. Percentages show each domain’s share of its exam:',
         parts: [
             {

@@ -7,7 +7,7 @@ import GoogleReviews from '../GoogleReviews/GoogleReviews';
 import { testimonials } from '../Testimonials/TestimonialsShowcase';
 import { cisaTestimonials } from '../Testimonials/cisaTestimonials';
 import { SchemaMarkup, getFAQSchema } from '../Schema';
-import { BASE_URL } from '../Schema/schemas';
+import { buildLocationSchema } from './schema';
 import ExceptionalPerformances from '../SuccessStories/ExceptionalPerformances';
 import { ACHIEVEMENTS } from './achievements';
 import { AccentText, CtaLink, DataTable, Lead, Notes, Section, SectionHeading, Sources } from './ui';
@@ -51,21 +51,6 @@ const TESTIMONIALS_BY_COURSE: Record<string, LocationTestimonial[]> = {
 
 const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
 
-const courseSchema = (p: LocationPageContent) => ({
-    '@context': 'https://schema.org',
-    '@type': 'Course',
-    name: p.seo.title.split('|')[0].trim(),
-    description: p.seo.description,
-    url: `${BASE_URL}/locations/${p.slug}`,
-    provider: { '@type': 'EducationalOrganization', name: 'Global Professional Certifications', sameAs: BASE_URL },
-    educationalCredentialAwarded: COURSE_NAMES[p.course].full,
-    hasCourseInstance: {
-        '@type': 'CourseInstance',
-        courseMode: 'Online',
-        instructor: { '@type': 'Person', name: 'Arpit Garg' },
-    },
-});
-
 export default function LocationPage({ page, exceptionalPerformers = [] }: { page: LocationPageContent; exceptionalPerformers?: CmsList }) {
     const course = COURSE_NAMES[page.course];
     const achievements = ACHIEVEMENTS[page.course];
@@ -73,11 +58,14 @@ export default function LocationPage({ page, exceptionalPerformers = [] }: { pag
 
     const localFirst = [...TESTIMONIALS_BY_COURSE[page.course]].sort((a, b) => Number(b.country === page.country) - Number(a.country === page.country)).slice(0, 3);
 
+    // IAP pages show CIA learners (see TESTIMONIALS_BY_COURSE), so they must not be marked up as reviews of the IAP course.
+    const schemaReviews = page.course === 'iap' ? [] : localFirst;
+
     const related = locationPages.filter(p => p.slug !== page.slug && (p.course === page.course || p.country === page.country));
 
     return (
         <article className="font-poppins">
-            <SchemaMarkup schema={[courseSchema(page), getFAQSchema(page.faqs)]} />
+            <SchemaMarkup schema={[buildLocationSchema(page, schemaReviews, achievements), getFAQSchema(page.faqs)]} />
 
             {/* Hero + statistics */}
             <div className="relative">

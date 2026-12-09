@@ -13,6 +13,8 @@ const BASE_URL = "https://globalprofessionalcertifications.com";
 export const getOrganizationSchema = () => ({
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
+    // Stable node id: other schemas (e.g. location pages) point here with { "@id": ... }.
+    "@id": `${BASE_URL}/#organization`,
     "name": "Global Professional Certifications",
     "alternateName": "GPC",
     "url": BASE_URL,
@@ -50,6 +52,7 @@ export const getOrganizationSchema = () => ({
 export const getWebSiteSchema = () => ({
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${BASE_URL}/#website`,
     "name": "Global Professional Certifications",
     "url": BASE_URL,
     "potentialAction": {
