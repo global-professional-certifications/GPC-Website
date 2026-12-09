@@ -356,6 +356,34 @@ const cisaUae: LocationPageContent = {
             answer: "Whether you pick an online provider or a CISA training institute in UAE with a classroom, check five things: ISACA ATO status, teaching on the August 2024 content outline, who leads the live classes, support between sessions, and a clear split between ISACA fees and the provider's own fee. That checklist tells you more than any 'best CISA training provider in UAE' label.",
         },
     ],
+
+    // From the marketing schema brief for this page. Batch dates, class times and the
+    // Dubai venue were placeholders in the brief: add them here once confirmed.
+    schema: {
+        courseDescription: 'CISA course in UAE from an ISACA Accredited Training Organization: live weekend classes online or an in-person cohort in Dubai, all five ISACA domains taught by a CISA-qualified mentor, with support to plan your exam.',
+        audience: 'IT auditors, technology risk, cyber security and GRC professionals in the UAE',
+        prerequisites: 'None to sit the exam. CISA certification requires 5 years of relevant IS audit, control, assurance or security experience, of which up to 3 years can be waived.',
+        instances: [
+            {
+                key: 'online',
+                name: 'CISA Online Live Weekend Batch for UAE',
+                description: 'Live weekend classes online with recorded sessions, PPT notes and practice MCQs on the GPC LMS.',
+                mode: 'Online',
+                days: ['Saturday', 'Sunday'],
+                timezone: 'Asia/Dubai',
+            },
+            {
+                key: 'dubai',
+                name: 'CISA In-Person Dubai Cohort',
+                description: 'Five intensive weekday sessions for a limited group of 25, including the digital ISACA CISA Review Book, Question Bank and a CISA exam voucher.',
+                mode: 'Onsite',
+                sessions: 5,
+                capacity: 25,
+                timezone: 'Asia/Dubai',
+                venue: { locality: 'Dubai', country: 'AE' },
+            },
+        ],
+    },
 };
 
 export default cisaUae;

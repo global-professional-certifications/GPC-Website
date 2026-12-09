@@ -169,7 +169,7 @@ const iapUae: LocationPageContent = {
     },
 
     preparation: {
-        heading: '*IAP Exam Preparation* UAE: Six Steps for First-Time Candidates',
+        heading: '*IAP Exam Preparation* in UAE: Six Steps for First-Time Candidates',
         intro: 'For most candidates this is their first professional exam. Good IAP exam preparation UAE candidates can follow alongside a job or final-year studies comes down to six things:',
         points: [
             { title: 'Apply early, then book a date', text: 'You have 90 days to finish the application and two years from approval to pass. Each exam registration lasts 180 days, so pick a Pearson VUE date and plan backwards from it.' },
@@ -329,7 +329,7 @@ const iapUae: LocationPageContent = {
         },
         {
             question: 'How long does it take to get the IAP?',
-            answer: 'The IIA gives you two years from approval, and each exam registration lasts 180 days. Most candidates book a date first and work backwards. A structured online IAP course UAE learners can follow on weekends makes that plan realistic alongside a job or degree.',
+            answer: 'The IIA gives you two years from approval, and each exam registration lasts 180 days. Most candidates book a date first and work backwards. A structured online IAP course UAE learners can follow on weekends makes that plan realistic alongside a job or degree. For IAP exam preparation UAE candidates can manage alongside work, follow the six steps on this page.',
         },
         {
             question: 'Is the IAP worth it in the UAE, and what jobs does it lead to?',

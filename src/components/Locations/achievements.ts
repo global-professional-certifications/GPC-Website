@@ -20,6 +20,8 @@ import isacaPartnership from '../../assets/home/isaca-gpc-partnership.webp';
  */
 
 export interface Photo {
+    /** Fragment for the photo's JSON-LD ImageObject: <page url>#image-<schemaId>. */
+    schemaId: string;
     src: string;
     alt: string;
     caption: string;
@@ -39,6 +41,7 @@ export interface CourseAchievements {
 }
 
 const IIA_AWARD: Photo = {
+    schemaId: 'iia-award',
     src: iiaAward,
     alt: 'IIA India Delhi Branch award naming Global Professional Certifications Best Performing Learning Partner – Shining Star',
     caption: 'Best Performing Learning Partner – Shining Star, The IIA India (Delhi Branch), September 2026',
@@ -57,6 +60,7 @@ export const ACHIEVEMENTS: Partial<Record<CourseCode, CourseAchievements>> = {
         ],
         photos: [
             {
+                schemaId: 'cia-achievers',
                 src: ciaAchievers,
                 alt: 'Collage of Certified Internal Auditors who prepared with Global Professional Certifications',
                 caption: 'Some of the CIAs who prepared with GPC',
@@ -67,6 +71,7 @@ export const ACHIEVEMENTS: Partial<Record<CourseCode, CourseAchievements>> = {
     },
     cisa: {
         heroImage: {
+            schemaId: 'isaca-meeting',
             src: isacaAccreditation,
             alt: 'GPC team with the ISACA representative at the ISACA accreditation meeting',
             caption: 'GPC recognised by ISACA as an Accredited Training Organization',
@@ -81,6 +86,7 @@ export const ACHIEVEMENTS: Partial<Record<CourseCode, CourseAchievements>> = {
         ],
         photos: [
             {
+                schemaId: 'isaca-partnership',
                 src: isacaPartnership,
                 alt: "ISACA and GPC representatives marking GPC's accreditation as an ISACA Accredited Training Organization",
                 caption: "Marking GPC's accreditation as an ISACA Accredited Training Organization",

@@ -75,12 +75,12 @@ const cisaSaudiArabia: LocationPageContent = {
     },
 
     whatIs: {
-        heading: 'The *CISA Credential* in Brief',
+        heading: 'Overview of the *CISA certification*',
         paragraph: "The Certified Information Systems Auditor (CISA) is ISACA's certification for people who audit, control and assure IT systems, granted after one exam and verified experience.",
     },
 
     fit: {
-        heading: 'Who Gains Most from the *CISA* in the Kingdom?',
+        heading: 'Is the *CISA* Right for You in the Saudi Arabia?',
         intro: 'CISA training in Saudi Arabia repays the effort fastest when your work already touches one of the Kingdom’s technology rulebooks. It is a strong fit if:',
         bullets: [
             'You work in a bank, finance company or insurer covered by the SAMA Cyber Security Framework, where compliance is subject to periodic review and audit and SAMA expects at least maturity level 3.',
@@ -95,7 +95,7 @@ const cisaSaudiArabia: LocationPageContent = {
     },
 
     eligibility: {
-        heading: 'Who Can Become a *CISA* from Saudi Arabia?',
+        heading: '*CISA Eligibility* in Saudi Arabia',
         intro: 'Anyone may sit the exam. ISACA applies one worldwide standard, so Saudi candidates meet the same experience and ethics rules.',
         table: {
             columns: ['Your background', 'ISACA requirement', 'Practical route'],
@@ -111,7 +111,7 @@ const cisaSaudiArabia: LocationPageContent = {
     },
 
     whyNotGeneric: {
-        heading: 'Why a Vendor Badge or Short Workshop *Falls Short*',
+        heading: 'Difference Between Any Generic Course Vs *CISA Course*',
         paragraphs: [
             'Saudi regulators now expect technology controls to be tested, not just documented. The SAMA framework calls for independent, regular cyber security audits performed to generally accepted auditing standards, and the NCA’s ECC requires cybersecurity controls to be reviewed and audited periodically, including by people outside the cybersecurity function. That work needs auditors, not only engineers.',
             'A product certificate proves you can configure one tool, and a two-day workshop proves you attended. The CISA proves you can plan a risk-based audit, collect evidence, assess governance and resilience, and report findings, tested in a four-hour proctored exam and backed by five years of verified experience.',
@@ -352,6 +352,24 @@ const cisaSaudiArabia: LocationPageContent = {
             answer: "Whether you compare online programmes or a classroom CISA training institute in Saudi Arabia, check ISACA ATO status, teaching on the August 2024 outline, who leads the live classes, support between sessions and a clear split of ISACA and provider fees. That says more than any claim to be the best CISA training provider in Saudi Arabia, and it should guide any CISA course in Saudi Arabia you consider.",
         },
     ],
+
+    // Same schema as cisa-uae.ts (marketing brief), for Saudi Arabia. No Dubai cohort instance:
+    // the in-person cohort is a UAE offering. Add batch dates and class times once confirmed.
+    schema: {
+        courseDescription: 'CISA course in Saudi Arabia from an ISACA Accredited Training Organization: live weekend classes online, all five ISACA domains taught by a CISA-qualified mentor, with support to plan your exam.',
+        audience: 'IT auditors, technology risk, cyber security and GRC professionals in Saudi Arabia',
+        prerequisites: 'None to sit the exam. CISA certification requires 5 years of relevant IS audit, control, assurance or security experience, of which up to 3 years can be waived.',
+        instances: [
+            {
+                key: 'online',
+                name: 'CISA Online Live Weekend Batch for Saudi Arabia',
+                description: 'Live weekend classes online with recorded sessions, PPT notes and practice MCQs on the GPC LMS.',
+                mode: 'Online',
+                days: ['Saturday', 'Sunday'],
+                timezone: 'Asia/Riyadh',
+            },
+        ],
+    },
 };
 
 export default cisaSaudiArabia;

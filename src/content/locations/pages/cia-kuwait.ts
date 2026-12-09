@@ -64,12 +64,12 @@ const ciaKuwait: LocationPageContent = {
     },
 
     whatIs: {
-        heading: 'The *CIA Designation* in Brief',
+        heading: 'Understanding the *CIA certification*',
         paragraph: 'The Certified Internal Auditor (CIA) is the designation The IIA awards to internal auditors who pass three computer-based exams on standards, engagements and function leadership.',
     },
 
     fit: {
-        heading: 'Who Gets the Most Out of the *CIA* in Kuwait?',
+        heading: 'Who Gets the Most Out of the *CIA Certification* in Kuwait?',
         intro: 'CIA training in Kuwait tends to pay back fastest for people in one of these positions:',
         bullets: [
             'You work in the internal audit unit of a Boursa Kuwait-listed company, where CMA rules require an internal audit function and the Internal Audit Officer is a CMA-registered position.',
@@ -84,7 +84,7 @@ const ciaKuwait: LocationPageContent = {
     },
 
     eligibility: {
-        heading: 'Do You Qualify? *CIA Entry Routes* for Kuwait Candidates',
+        heading: '*CIA Entry Routes* for Kuwait Candidates: Do You Qualify?',
         intro: 'Kuwait has no separate rules: The IIA applies one global standard, combining your degree, audit experience and any qualifying professional credentials.',
         table: {
             columns: ['Your starting point', 'What The IIA asks for', 'Exams you sit'],
@@ -117,7 +117,7 @@ const ciaKuwait: LocationPageContent = {
     },
 
     syllabus: {
-        heading: 'Inside the 2025 *CIA Syllabus*, Part by Part',
+        heading: 'Inside the Latest *CIA Syllabus*, Part by Part',
         intro: "The English exam has followed the syllabus aligned to the Global Internal Audit Standards since 28 May 2025, and the Arabic exam switches on 28 December 2026. Any CIA certification course Kuwait candidates sign up for should teach this version. Percentages show each domain's share of the exam:",
         parts: [
             {

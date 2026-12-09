@@ -71,7 +71,7 @@ const iapBahrain: LocationPageContent = {
     },
 
     whatIs: {
-        heading: 'The *IAP* Explained Simply',
+        heading: '*IAP certification*: What to know',
         paragraph: "The Internal Audit Practitioner (IAP) is The IIA's entry-level designation, earned through one exam identical to CIA Part 1, with no degree required.",
     },
 
