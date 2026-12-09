@@ -110,6 +110,8 @@ export const generateBreadcrumbSchema = (pathname, baseUrl = BASE_URL) => {
     return {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
+        // <page url>#breadcrumb, so a page's WebPage schema can reference it.
+        "@id": `${currentUrl}#breadcrumb`,
         "itemListElement": itemListElement
     };
 };

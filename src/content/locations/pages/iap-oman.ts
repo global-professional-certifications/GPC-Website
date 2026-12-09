@@ -65,12 +65,12 @@ const iapOman: LocationPageContent = {
     },
 
     whatIs: {
-        heading: 'The *IAP* in Brief',
+        heading: '*IAP Certification* Explained',
         paragraph: "The Internal Audit Practitioner (IAP) is The IIA's entry-level credential: one exam, identical to CIA Part 1, open to anyone without a degree or experience.",
     },
 
     fit: {
-        heading: 'Who the *IAP* Suits in Oman',
+        heading: 'Is *IAP Course* Suitable for You in Oman',
         intro: 'IAP training in Oman is aimed at people at the very start of an audit career. It is likely to suit you if:',
         bullets: [
             'You are studying accounting, finance or business at a university or college in Oman and want internal audit on your CV before you graduate.',
@@ -85,7 +85,7 @@ const iapOman: LocationPageContent = {
     },
 
     eligibility: {
-        heading: 'Can You Apply? *IAP Eligibility* in Oman',
+        heading: 'Course Eligibility for *IAP* in Oman',
         intro: 'Candidates in Oman follow The IIA\'s global rules: no degree and no experience, just valid government photo ID and an approved application.',
         table: {
             columns: ['If you are…', 'Can you apply?', 'What comes next'],

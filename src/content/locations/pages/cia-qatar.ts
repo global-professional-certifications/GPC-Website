@@ -63,12 +63,12 @@ const ciaQatar: LocationPageContent = {
     },
 
     whatIs: {
-        heading: 'The *CIA* in One Paragraph',
+        heading: 'Certified Internal Auditor (CIA): *What It Is*',
         paragraph: 'The Certified Internal Auditor is the global internal audit credential awarded by The IIA after three exams on fundamentals, engagements and running an audit function.',
     },
 
     fit: {
-        heading: 'Who Gains Most from the *CIA* in Qatar?',
+        heading: 'Who Gains Most from the *CIA Certification* in Qatar?',
         intro: 'CIA training in Qatar is a serious commitment of evenings and weekends. It usually repays that effort if one of these describes you:',
         bullets: [
             'You work in internal audit at a company listed on the Qatar Stock Exchange, where the 2025 QFMA code now expects the function to be independent of management, staffed by qualified people and in direct contact with the audit committee.',
@@ -83,7 +83,7 @@ const ciaQatar: LocationPageContent = {
     },
 
     eligibility: {
-        heading: 'Can You Apply? *CIA Eligibility* for Qatar Candidates',
+        heading: '*CIA Eligibility* for Qatar Candidates: Can You Apply?',
         intro: 'No Qatar-specific rules apply. The IIA checks your degree, your audit-related experience or a recognised credential, exactly as it does worldwide.',
         table: {
             columns: ['Your starting point', 'What The IIA asks for', 'Exams you sit'],
@@ -116,7 +116,7 @@ const ciaQatar: LocationPageContent = {
     },
 
     syllabus: {
-        heading: 'Three Exams, One *2025 Syllabus*',
+        heading: 'The Latest *CIA Syllabus* in Qatar',
         intro: 'The English exam has followed the 2025 syllabus since 28 May 2025, and the Arabic exam switches on 28 December 2026. A sound CIA certification course Qatar candidates join should teach this version. Percentages show each domain’s share of the exam:',
         parts: [
             {
@@ -151,7 +151,7 @@ const ciaQatar: LocationPageContent = {
     },
 
     preparation: {
-        heading: 'A Study Plan That Fits a *Sunday-to-Thursday* Week',
+        heading: '*CIA Exam Preparation* in Qatar: Study Plan for Sunday-to-Thursday Week',
         intro: 'CIA exam preparation Qatar professionals can keep up with has to respect a Sunday-to-Thursday working week and busy reporting quarters. These six points come up most often with our learners:',
         points: [
             { title: 'Fix your test date before you study', text: 'An exam registration lasts 180 days. Pick a Doha slot first and count backwards, so quarter-end and audit committee deadlines do not quietly eat your plan.' },
@@ -251,7 +251,7 @@ const ciaQatar: LocationPageContent = {
     },
 
     whyGpc: {
-        heading: 'What You Get with *Global Professional Certifications*',
+        heading: 'Why Choose *Global Professional Certifications* in Qatar?',
         points: [
             { title: 'A practitioner as your mentor', text: 'Classes are led by Arpit Garg (CA, CIA, CISA), whose structured guidance has helped 1,500+ working professionals towards global certifications.' },
             { title: 'Current, exam-aligned content', text: 'Gleim study material and question banks written for the 2025 syllabus are included in the programme.' },

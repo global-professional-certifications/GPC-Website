@@ -61,7 +61,7 @@ const iapKuwait: LocationPageContent = {
     },
 
     whatIs: {
-        heading: 'The *IAP* at a Glance',
+        heading: 'Understanding the *IAP certification*',
         paragraph: "The Internal Audit Practitioner (IAP) is The IIA's foundation-level designation: pass one exam, identical to CIA Part 1, with no degree or audit experience needed.",
     },
 

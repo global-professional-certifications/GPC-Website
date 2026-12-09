@@ -75,7 +75,7 @@ const cisaBahrain: LocationPageContent = {
     },
 
     whatIs: {
-        heading: 'The *CISA* in a Sentence',
+        heading: '*CISA certification*: What to know',
         paragraph: 'ISACA awards the Certified Information Systems Auditor (CISA) to professionals who pass one exam and prove experience auditing, controlling and securing information systems.',
     },
 
@@ -111,7 +111,7 @@ const cisaBahrain: LocationPageContent = {
     },
 
     whyNotGeneric: {
-        heading: 'Why Bahrain Employers Look for the *CISA*, Not a Course Certificate',
+        heading: 'Why Bahrain Employers Look for the *CISA*, Not a Generic Course Certificate',
         paragraphs: [
             "The Central Bank of Bahrain does not stop at asking whether a bank has security tools. Its rulebook expects a board-approved cyber security risk management policy and penetration testing at least twice a year, and audit committees want someone independent to judge whether those controls and tests actually work. That judgement is what the CISA examines.",
             'A vendor certificate proves you can configure one product, and a workshop proves you attended. The CISA tests risk-based audit planning, evidence, governance, resilience and reporting in a four-hour proctored exam, then asks for five years of verified experience before you can use the title.',
@@ -360,6 +360,24 @@ const cisaBahrain: LocationPageContent = {
             answer: "Whether you compare an online provider or a classroom CISA training institute in Bahrain, check five things: ISACA ATO status, teaching on the August 2024 outline, who leads the live classes, support between sessions, and a clear split between ISACA fees and the provider's fee. That checklist says more than any 'best CISA training provider in Bahrain' label.",
         },
     ],
+
+    // Same schema as cisa-uae.ts (marketing brief), for Bahrain. No Dubai cohort instance:
+    // the in-person cohort is a UAE offering. Add batch dates and class times once confirmed.
+    schema: {
+        courseDescription: 'CISA course in Bahrain from an ISACA Accredited Training Organization: live weekend classes online, all five ISACA domains taught by a CISA-qualified mentor, with support to plan your exam.',
+        audience: 'IT auditors, technology risk, cyber security and GRC professionals in Bahrain',
+        prerequisites: 'None to sit the exam. CISA certification requires 5 years of relevant IS audit, control, assurance or security experience, of which up to 3 years can be waived.',
+        instances: [
+            {
+                key: 'online',
+                name: 'CISA Online Live Weekend Batch for Bahrain',
+                description: 'Live weekend classes online with recorded sessions, PPT notes and practice MCQs on the GPC LMS.',
+                mode: 'Online',
+                days: ['Saturday', 'Sunday'],
+                timezone: 'Asia/Bahrain',
+            },
+        ],
+    },
 };
 
 export default cisaBahrain;
