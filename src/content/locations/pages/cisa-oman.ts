@@ -76,12 +76,12 @@ const cisaOman: LocationPageContent = {
     },
 
     whatIs: {
-        heading: 'The *CISA* at a Glance',
+        heading: '*CISA Certification* Explained',
         paragraph: "The Certified Information Systems Auditor (CISA) is ISACA's credential for auditing and assuring information systems, earned through one exam and verified experience.",
     },
 
     fit: {
-        heading: 'Who Should Take the *CISA* in Oman?',
+        heading: 'Who Is Eligible for *CISA Certification* in Oman',
         intro: 'CISA training in Oman is worth the weekends when your work already touches systems, data or cyber controls. You are likely to benefit if:',
         bullets: [
             "You audit or test controls at a bank, finance and leasing company, payment service provider or money exchange that must meet the Central Bank of Oman's Regulatory Framework for Cybersecurity and Resilience, with its own compliance and audit domain.",
@@ -112,7 +112,7 @@ const cisaOman: LocationPageContent = {
     },
 
     whyNotGeneric: {
-        heading: 'Why a Recognised *IT Audit Credential* Beats a Short Course',
+        heading: 'Why a Recognized *CISA Course* Beats a Short Course',
         paragraphs: [
             "Oman's technology rules have moved from guidance to obligation. The Central Bank's cybersecurity and resilience framework sets minimum requirements for banks, finance companies, payment providers and exchange houses, including a domain on compliance and audit. The Personal Data Protection Law is now fully enforceable, and the new Cybercrime Law of June 2026 replaced the 2011 law. Each of these needs someone who can test controls and stand behind the conclusion.",
             "Many teams do not have that person. In the IIA Oman chapter's 2022 pulse survey, 39% of in-house audit functions had no IT auditor. A two-day workshop will not fill that gap in a way an audit committee or regulator can rely on; a credential earned through a four-hour proctored exam and five years of verified experience can.",
@@ -268,7 +268,7 @@ const cisaOman: LocationPageContent = {
     },
 
     comparison: {
-        heading: 'CISA, CIA or IAP: *The Right Credential* for Your Omani Career',
+        heading: 'CISA, CIA or IAP: *The Right Certification* for Your Career in Oman',
         intro: 'All three appear on Omani audit job ads, but they prove different things.',
         table: {
             columns: ['', 'CISA', 'CIA', 'IAP'],
@@ -354,6 +354,24 @@ const cisaOman: LocationPageContent = {
             answer: "Whether you compare online providers or a CISA training institute in Oman with a classroom, check ISACA ATO status, teaching on the August 2024 outline, who leads the live classes, support between sessions and a clear split between ISACA fees and the provider's fee. Those checks matter more than any 'best CISA training provider in Oman' label.",
         },
     ],
+
+    // Same schema as cisa-uae.ts (marketing brief), for Oman. No Dubai cohort instance:
+    // the in-person cohort is a UAE offering. Add batch dates and class times once confirmed.
+    schema: {
+        courseDescription: 'CISA course in Oman from an ISACA Accredited Training Organization: live weekend classes online, all five ISACA domains taught by a CISA-qualified mentor, with support to plan your exam.',
+        audience: 'IT auditors, technology risk, cyber security and GRC professionals in Oman',
+        prerequisites: 'None to sit the exam. CISA certification requires 5 years of relevant IS audit, control, assurance or security experience, of which up to 3 years can be waived.',
+        instances: [
+            {
+                key: 'online',
+                name: 'CISA Online Live Weekend Batch for Oman',
+                description: 'Live weekend classes online with recorded sessions, PPT notes and practice MCQs on the GPC LMS.',
+                mode: 'Online',
+                days: ['Saturday', 'Sunday'],
+                timezone: 'Asia/Muscat',
+            },
+        ],
+    },
 };
 
 export default cisaOman;

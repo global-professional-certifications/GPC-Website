@@ -66,12 +66,12 @@ const iapQatar: LocationPageContent = {
     },
 
     whatIs: {
-        heading: 'The *IAP* in Brief',
+        heading: 'Internal Audit Practitioner (IAP): *What It Is*',
         paragraph: "The Internal Audit Practitioner is The IIA's foundation-level designation: one exam, identical to CIA Part 1, open to anyone without a degree or experience.",
     },
 
     fit: {
-        heading: 'Who Is the *IAP* Built For in Qatar?',
+        heading: 'Who Gains Most from the *IAP Certification* in Qatar?',
         intro: 'The IAP is designed for the start of an audit career. Before you sign up for IAP training in Qatar, check whether you see yourself here:',
         bullets: [
             'You study accounting, finance or business at a university in Qatar and want an internal audit credential on your CV before you graduate.',
@@ -86,7 +86,7 @@ const iapQatar: LocationPageContent = {
     },
 
     eligibility: {
-        heading: 'Can You Apply? *IAP Eligibility* for Qatar Candidates',
+        heading: '*IAP Eligibility* for Qatar Candidates: Can You Apply?',
         intro: 'No degree and no experience are needed. Qatar applicants simply need valid government-issued photo ID and an application approved by The IIA.',
         table: {
             columns: ['Your starting point', 'Eligible for the IAP?', 'What comes next'],
@@ -102,7 +102,7 @@ const iapQatar: LocationPageContent = {
     },
 
     whyNotGeneric: {
-        heading: 'An Attendance Certificate Is Not *a Credential*',
+        heading: 'Any Generic Course vs *IAP Course*',
         paragraphs: [
             "Qatar's 2025 QFMA Governance Code asks audit committees of listed companies to make sure their internal auditors hold strong professional qualifications and keep pace with international standards. QCB's governance instructions put bank audit staffing under the board audit committee too. A short-course certificate does little to answer that question; a passed IIA exam does.",
             'The IAP is a 125-question, proctored IIA exam on the Global Internal Audit Standards, ethics, governance, risk, control and fraud. Holders can opt in to The IIA Certification Registry, so an employer can confirm the credential rather than take a CV at its word.',

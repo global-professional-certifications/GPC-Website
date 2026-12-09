@@ -71,12 +71,12 @@ const iapSaudiArabia: LocationPageContent = {
     },
 
     whatIs: {
-        heading: 'The *IAP* in Brief',
+        heading: 'Overview of the *IAP certification*',
         paragraph: "The Internal Audit Practitioner (IAP) is The IIA's entry-level designation: pass one exam, identical to CIA Part 1, with no degree or experience needed.",
     },
 
     fit: {
-        heading: 'Who Should Start with the *IAP* in the Kingdom?',
+        heading: 'Is *IAP Course* Right for You in the Saudi Arabia?',
         intro: 'IAP training in Saudi Arabia makes most sense at the very start of an audit career. It is a good fit if:',
         bullets: [
             'You are studying accounting, finance or business at a Saudi university and want an audit credential on your CV before graduation.',
@@ -91,7 +91,7 @@ const iapSaudiArabia: LocationPageContent = {
     },
 
     eligibility: {
-        heading: 'Can You Apply for the *IAP* from Saudi Arabia?',
+        heading: 'Can You Apply for the *IAP Certification* in Saudi Arabia?',
         intro: 'The IIA sets no degree or experience requirement. Saudi applicants need a valid government-issued photo ID and an approved application.',
         table: {
             columns: ['Your situation', 'IAP eligibility', 'What comes next'],
@@ -107,7 +107,7 @@ const iapSaudiArabia: LocationPageContent = {
     },
 
     whyNotGeneric: {
-        heading: 'Why the *IAP* Beats a Certificate of Attendance',
+        heading: 'Difference Between *IAP Course* vs Any Generic Course',
         paragraphs: [
             'Saudi audit teams are under more scrutiny than before. The CMA made the internal audit unit, plan and report mandatory for listed companies in 2024, SAMA holds bank audit functions accountable to the board and audit committee, and government agencies run internal audit units under a unified regulation. These teams want juniors who already know charters, independence and the Three Lines Model.',
             'A short course certificate shows you attended. The IAP shows you passed a proctored, 125-question IIA exam on the Global Internal Audit Standards, ethics, risk, control and fraud, and holders can opt in to The IIA Certification Registry so employers can check.',

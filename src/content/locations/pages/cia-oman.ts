@@ -64,7 +64,7 @@ const ciaOman: LocationPageContent = {
     },
 
     whatIs: {
-        heading: 'The *CIA* in One Paragraph',
+        heading: '*CIA Certification* Explained',
         paragraph: "The Certified Internal Auditor (CIA) is The Institute of Internal Auditors' global credential, earned through three exams on audit fundamentals, engagements and leading a function.",
     },
 
@@ -84,7 +84,7 @@ const ciaOman: LocationPageContent = {
     },
 
     eligibility: {
-        heading: 'Can You Apply? *CIA Eligibility* for Candidates in Oman',
+        heading: '*CIA Eligibility* for Candidates in Oman',
         intro: "Omani and expatriate candidates follow The IIA's global rulebook: qualify through a degree plus audit experience, an accountancy credential or the IAP.",
         table: {
             columns: ['If you are…', 'What The IIA asks for', 'Exams you sit'],
@@ -102,7 +102,7 @@ const ciaOman: LocationPageContent = {
     },
 
     whyNotGeneric: {
-        heading: 'A Certificate of Attendance Will Not Satisfy *an Audit Committee*',
+        heading: 'Importance of *CIA Certification* over Any Generic Internal Audit Course',
         paragraphs: [
             "Oman's governance rules now name the internal audit standard to follow. In May 2024 the Financial Services Authority issued Circular No. 8, asking internal audit functions and audit committees to comply with The IIA's Global Internal Audit Standards by 9 January 2025. Those are exactly the Standards the CIA examines, so a short workshop on audit techniques cannot show the same thing.",
             "Small teams make the gap more obvious. In the IIA Oman chapter's 2022 pulse survey, a third of in-house audit functions had just one to three people and 39% had no IT auditor. When you are the whole department, you need the breadth the CIA covers, from governance and fraud to quality assurance and reporting to the board.",
@@ -117,7 +117,7 @@ const ciaOman: LocationPageContent = {
     },
 
     syllabus: {
-        heading: 'Three Exams, *Eleven Domains*',
+        heading: '*CIA Syllabus*: Three Exams, Eleven Domains',
         intro: 'English-language exams have followed the 2025 syllabus since 28 May 2025, and Arabic exams switch on 28 December 2026. Any CIA certification course Oman candidates sign up for should now teach this version. The percentage is the share of each exam a domain carries:',
         parts: [
             {
@@ -166,7 +166,7 @@ const ciaOman: LocationPageContent = {
     },
 
     salary: {
-        heading: 'Where the *CIA* Can Take You in Oman',
+        heading: '*CIA Opportunities* in Oman',
         intro: 'Internal audit careers in Oman are concentrated in sectors where governance rules require a dedicated function. The IIA Oman 2022 survey found most heads of internal audit work in banking and financial institutions, followed by oil and gas and manufacturing, and the CIA was the certification they held most often (45%).',
         table: {
             columns: ['Role', 'Where you will find it in Oman', 'What the CIA adds'],

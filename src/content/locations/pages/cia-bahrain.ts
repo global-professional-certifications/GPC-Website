@@ -75,12 +75,12 @@ const ciaBahrain: LocationPageContent = {
     },
 
     whatIs: {
-        heading: 'The *CIA Credential* in One Line',
+        heading: '*CIA certification*: What to know',
         paragraph: 'Awarded by The IIA, the Certified Internal Auditor (CIA) credential shows, through three proctored exams, that you can plan, perform and lead internal audit work.',
     },
 
     fit: {
-        heading: 'Who the *CIA* Really Suits in Bahrain',
+        heading: 'Are *CIA Certifications* for You?',
         intro: 'CIA training in Bahrain is a serious commitment of evenings and weekends. It earns its keep fastest if one of these describes you:',
         bullets: [
             "You audit at a CBB-licensed bank, where the rulebook expects internal audit to work to The IIA's standards and report directly to the audit committee.",
@@ -95,7 +95,7 @@ const ciaBahrain: LocationPageContent = {
     },
 
     eligibility: {
-        heading: 'Can You Apply? *CIA Eligibility* from Bahrain',
+        heading: '*CIA Eligibility* Requirements in the Bahrain',
         intro: 'Bahrain has no separate entry rules: The IIA applies one global standard built on your degree, audit experience or professional qualification.',
         table: {
             columns: ['If you are…', 'What The IIA asks for', 'Exams you sit'],
@@ -113,7 +113,7 @@ const ciaBahrain: LocationPageContent = {
     },
 
     whyNotGeneric: {
-        heading: 'Why Bahrain Rewards the *CIA* over a Short Audit Course',
+        heading: 'Benefits of *CIA* over Any Generic Audit Course',
         paragraphs: [
             "Few regulators are as specific as the Central Bank of Bahrain. Its High-Level Controls module for bank licensees says the internal audit charter must commit to The IIA's international standard, and that internal audit staff must adhere to it. A two-day workshop does not test you on those standards. The CIA does.",
             'The same module asks audit committees to commission a third-party review of internal audit every five years and send the results to the CBB. Those reviews judge the function against IIA standards, which is exactly what CIA Part 3 covers: running the function, building the plan and assuring its quality.',
@@ -129,7 +129,7 @@ const ciaBahrain: LocationPageContent = {
     },
 
     syllabus: {
-        heading: 'Inside the 2025 *CIA Syllabus*, Part by Part',
+        heading: '*CIA Syllabus*, Part by Part',
         intro: 'The English exam has followed the syllabus built on the Global Internal Audit Standards since 28 May 2025, and the Arabic exam moves to it on 28 December 2026. Any CIA certification course Bahrain candidates join should teach this version. Percentages show each domain\'s share of the exam:',
         parts: [
             {
@@ -164,7 +164,7 @@ const ciaBahrain: LocationPageContent = {
     },
 
     preparation: {
-        heading: '*CIA Exam Preparation* Bahrain-Style: A Six-Step Plan',
+        heading: '*CIA Exam Preparation* in Bahrain: A Six-Step Plan',
         intro: 'Most candidates here study around audit committee cycles, regulator deadlines and family weekends. CIA exam preparation Bahrain professionals can actually sustain looks like this:',
         points: [
             { title: 'Plan around your reporting cycle', text: 'Bank audit teams send their reports to the CBB ahead of prudential meetings, and quarter-ends are heavy everywhere. Book exams in quieter months; each registration lasts 180 days.' },
@@ -178,7 +178,7 @@ const ciaBahrain: LocationPageContent = {
     },
 
     salary: {
-        heading: 'What Internal Audit Roles Pay: A *Salary Benchmark* for Bahrain',
+        heading: 'What Internal Audit Roles Pay: *Salary Benchmark* for Bahrain Professionals',
         intro: "Robert Walters' Middle East Salary Survey 2026 publishes UAE tables and says salary ranges in Bahrain are closely comparable. Converted to BHD per month, the internal audit ladder looks like this:",
         table: {
             columns: ['Role', 'Sector', 'Survey range (AED/month)', 'Approx. BHD/month'],
@@ -314,7 +314,7 @@ const ciaBahrain: LocationPageContent = {
         },
         {
             question: 'Is there an online CIA course Bahrain-based auditors can fit around work?',
-            answer: 'Yes. GPC runs live classes at weekends and records every session. Bahrain\'s weekend is Friday–Saturday, so ask our advisors how the timings fall in Bahrain time; anything you miss is in the recordings.',
+            answer: 'Yes. GPC runs live classes at weekends and records every session. Bahrain\'s weekend is Friday–Saturday, so ask our advisors how the timings fall in Bahrain time; anything you miss is in the recordings. For CIA exam preparation Bahrain professionals can sustain alongside work, follow the six-step plan on this page.',
         },
         {
             question: 'Can Bahraini nationals get Tamkeen support for the CIA?',

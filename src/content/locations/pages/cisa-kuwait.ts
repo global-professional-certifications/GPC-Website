@@ -77,7 +77,7 @@ const cisaKuwait: LocationPageContent = {
     },
 
     fit: {
-        heading: 'Who Should Take the *CISA* in Kuwait?',
+        heading: 'Who Should Take the *CISA Course* in Kuwait?',
         intro: 'CISA training in Kuwait is worth the effort when your work already touches technology risk. Look for yourself in this list:',
         bullets: [
             "You work at a bank, exchange company, finance company or e-payment firm, where the Central Bank of Kuwait's Cyber and Operational Resilience Framework (CORF) now brings a yearly independent assessment by a CBK-approved firm.",
@@ -92,7 +92,7 @@ const cisaKuwait: LocationPageContent = {
     },
 
     eligibility: {
-        heading: 'Who Can Become a *CISA* from Kuwait',
+        heading: 'Who Can Become *CISA Certified* in Kuwait',
         intro: 'There is no Kuwait-specific route. ISACA applies one global rule set covering the exam, experience, ethics and continuing education for everyone.',
         table: {
             columns: ['Where you are now', 'ISACA requirement', 'Practical next step'],
@@ -108,7 +108,7 @@ const cisaKuwait: LocationPageContent = {
     },
 
     whyNotGeneric: {
-        heading: 'Why the *CISA* Beats a Generic Cyber Certificate in Kuwait',
+        heading: 'Difference Between Generic Cyber Certification Vs *CISA Certification*',
         paragraphs: [
             "Kuwait's regulators have moved from guidance to evidence. CBK's CORF, issued in December 2025 as the successor to the 2020 banking Cyber Security Framework, expects regulated firms to have their resilience independently assessed every year, covering cyber controls, operational continuity and third-party risk. The NCSC's Basic Cybersecurity Controls bring a similar baseline to government. Those assessments need people trained to plan audits and judge evidence.",
             'Vendor and tool certificates prove you can operate a product. The CISA proves you can scope a risk-based engagement, test whether a control works, weigh governance and resilience, and report a conclusion that stands up to scrutiny. It is one four-hour proctored exam, backed by five years of verified experience.',
@@ -352,6 +352,24 @@ const cisaKuwait: LocationPageContent = {
             answer: "Whether you choose an online provider or a classroom CISA training institute in Kuwait, check five things: ISACA ATO status, teaching on the August 2024 outline, who leads the live classes, support between sessions, and a clear split between ISACA fees and the provider's fee. That checklist says more than any 'best CISA training provider in Kuwait' claim.",
         },
     ],
+
+    // Same schema as cisa-uae.ts (marketing brief), for Kuwait. No Dubai cohort instance:
+    // the in-person cohort is a UAE offering. Add batch dates and class times once confirmed.
+    schema: {
+        courseDescription: 'CISA course in Kuwait from an ISACA Accredited Training Organization: live weekend classes online, all five ISACA domains taught by a CISA-qualified mentor, with support to plan your exam.',
+        audience: 'IT auditors, technology risk, cyber security and GRC professionals in Kuwait',
+        prerequisites: 'None to sit the exam. CISA certification requires 5 years of relevant IS audit, control, assurance or security experience, of which up to 3 years can be waived.',
+        instances: [
+            {
+                key: 'online',
+                name: 'CISA Online Live Weekend Batch for Kuwait',
+                description: 'Live weekend classes online with recorded sessions, PPT notes and practice MCQs on the GPC LMS.',
+                mode: 'Online',
+                days: ['Saturday', 'Sunday'],
+                timezone: 'Asia/Kuwait',
+            },
+        ],
+    },
 };
 
 export default cisaKuwait;

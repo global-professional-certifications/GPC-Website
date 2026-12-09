@@ -74,7 +74,7 @@ const cisaQatar: LocationPageContent = {
     },
 
     whatIs: {
-        heading: 'The *CISA* at a Glance',
+        heading: '*CISA Certification* at a Glance',
         paragraph: 'The CISA, awarded by ISACA, certifies professionals who audit, control and give assurance on information systems, through one proctored exam and verified work experience.',
     },
 
@@ -110,7 +110,7 @@ const cisaQatar: LocationPageContent = {
     },
 
     whyNotGeneric: {
-        heading: 'A Vendor Certificate Shows Skill. *The CISA* Shows Audit Judgement.',
+        heading: '*CISA Certification* Vs Any Generic Certification in Qatar',
         paragraphs: [
             "Assurance over technology in Qatar increasingly means independent audits. NIA certification depends on an audit by an NCSA-accredited service provider before the agency decides, and QIIB became the first bank in Qatar to earn the certificate in 2025. QCB's cloud and data handling regulations give bank auditors more to test as well.",
             'A tool or vendor certificate proves you can configure a product, and a two-day workshop proves attendance. The CISA tests whether you can plan a risk-based audit, gather and weigh evidence, judge IT governance and resilience, and report findings, in a four-hour proctored exam backed by five years of verified experience.',
@@ -358,6 +358,24 @@ const cisaQatar: LocationPageContent = {
             answer: "Whether you compare an online provider or a classroom CISA training institute in Qatar, check five things: ISACA ATO status, teaching on the August 2024 outline, who leads live classes, support between sessions and a clear split between ISACA fees and the training fee. Those checks matter more than a 'best CISA training provider in Qatar' label.",
         },
     ],
+
+    // Same schema as cisa-uae.ts (marketing brief), for Qatar. No Dubai cohort instance:
+    // the in-person cohort is a UAE offering. Add batch dates and class times once confirmed.
+    schema: {
+        courseDescription: 'CISA course in Qatar from an ISACA Accredited Training Organization: live weekend classes online, all five ISACA domains taught by a CISA-qualified mentor, with support to plan your exam.',
+        audience: 'IT auditors, technology risk, cyber security and GRC professionals in Qatar',
+        prerequisites: 'None to sit the exam. CISA certification requires 5 years of relevant IS audit, control, assurance or security experience, of which up to 3 years can be waived.',
+        instances: [
+            {
+                key: 'online',
+                name: 'CISA Online Live Weekend Batch for Qatar',
+                description: 'Live weekend classes online with recorded sessions, PPT notes and practice MCQs on the GPC LMS.',
+                mode: 'Online',
+                days: ['Saturday', 'Sunday'],
+                timezone: 'Asia/Qatar',
+            },
+        ],
+    },
 };
 
 export default cisaQatar;

@@ -96,4 +96,47 @@ export interface LocationPageContent {
 
     /** 10 FAQs. */
     faqs: Faq[];
+
+    /**
+     * Optional JSON-LD values from the marketing schema brief. Everything here
+     * is left out of the markup when unset; see components/Locations/schema.ts.
+     */
+    schema?: SchemaDetails;
+}
+
+export type Weekday = 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday' | 'Sunday';
+
+export interface CourseInstanceDetails {
+    /** Fragment for the instance's @id: <page url>#instance-<key>. */
+    key: string;
+    name: string;
+    description?: string;
+    mode: 'Online' | 'Onsite' | 'Blended';
+    /** ISO dates (YYYY-MM-DD) and 24-hour times (HH:MM). Leave unset until the batch is scheduled. */
+    startDate?: string;
+    endDate?: string;
+    startTime?: string;
+    endTime?: string;
+    /** IANA time zone for the times, e.g. "Asia/Dubai". */
+    timezone?: string;
+    /** Weekly class days. */
+    days?: Weekday[];
+    /** Total number of sessions, for a fixed-length cohort. */
+    sessions?: number;
+    capacity?: number;
+    /** In-person venue; ignored for Online. */
+    venue?: { name?: string; streetAddress?: string; locality: string; country: string };
+}
+
+export interface SchemaDetails {
+    /** ISO dates (YYYY-MM-DD). dateModified falls back to datePublished. */
+    datePublished?: string;
+    dateModified?: string;
+    /** Course description; defaults to seo.description. */
+    courseDescription?: string;
+    /** EducationalAudience role, e.g. "IT auditors ... in the UAE". */
+    audience?: string;
+    prerequisites?: string;
+    /** Defaults to one online instance. */
+    instances?: CourseInstanceDetails[];
 }
