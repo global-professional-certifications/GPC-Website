@@ -10,9 +10,15 @@ import type { CourseAchievements, Photo } from './achievements';
  * the CISA UAE page. Rest of the pages will follow the same schema").
  *
  * Nodes: WebPage, the credential and its issuing body, RiskMan Consulting,
- * Arpit Garg (Person), the Course with its instances, one Review per
- * testimonial shown on the page, and the accreditation photos (ImageObject).
- * The FAQPage is emitted separately by LocationPage.
+ * Arpit Garg (Person), the Course with its instances (and its reviews, see
+ * below), and the accreditation photos (ImageObject). The FAQPage is emitted
+ * separately by LocationPage.
+ *
+ * Reviews: Google treats a Review as invalid for review snippets unless it has
+ * a reviewRating or a review date (with the author). The testimonials have
+ * neither today, so none is marked up; a testimonial gains a Review only once
+ * a genuine rating or date is recorded for it AND shown on the page. Never
+ * fill these in with assumed values.
  *
  * Sitewide nodes are referenced by @id, not repeated: #organization and
  * #website come from app/layout.tsx, #breadcrumb from BreadcrumbsSEO.
@@ -53,7 +59,15 @@ const CREDENTIALS: Record<CourseCode, CredentialInfo> = {
     },
 };
 
-export interface SchemaTestimonial { name: string; title: string; quote: string }
+export interface SchemaTestimonial {
+    name: string;
+    title: string;
+    quote: string;
+    /** ISO date the learner gave the testimonial. Must be shown on the page too. */
+    datePublished?: string;
+    /** The learner's own 1-5 rating. Must be shown on the page too. */
+    rating?: number;
+}
 
 /** "Domain 1: Governance and Management of IT (18%)" -> "Governance and Management of IT" */
 const topicName = (title: string) => title.replace(/^[^:]{1,20}:\s*/, '').replace(/\s*\(\d+%\)\s*$/, '');
@@ -76,13 +90,19 @@ export function buildLocationSchema(page: LocationPageContent, testimonials: Sch
 
     const photos: Photo[] = achievements ? [...(achievements.heroImage ? [achievements.heroImage] : []), ...achievements.photos] : [];
 
-    const reviews = testimonials.map(t => ({
-        '@type': 'Review',
-        '@id': id(`review-${slugify(t.name.split(/\s+/)[0])}`),
-        itemReviewed: { '@id': courseId },
-        author: { '@type': 'Person', name: t.name, jobTitle: t.title },
-        reviewBody: t.quote,
-    }));
+    // Nested in the Course (so itemReviewed is implied), and only the ones Google can validate.
+    const reviews = testimonials
+        .filter(t => t.rating !== undefined || t.datePublished)
+        .map(t => clean({
+            '@type': 'Review',
+            '@id': id(`review-${slugify(t.name.split(/\s+/)[0])}`),
+            author: { '@type': 'Person', name: t.name, jobTitle: t.title },
+            reviewBody: t.quote,
+            datePublished: t.datePublished,
+            reviewRating: t.rating !== undefined
+                ? { '@type': 'Rating', ratingValue: t.rating, bestRating: 5, worstRating: 1 }
+                : undefined,
+        }));
 
     const instances = (extra.instances ?? [{ key: 'online', name: `${course.short} Online Live Batch for ${page.country}`, mode: 'Online' as const }]).map(inst => clean({
         '@type': 'CourseInstance',
@@ -200,9 +220,8 @@ export function buildLocationSchema(page: LocationPageContent, testimonials: Sch
             coursePrerequisites: extra.prerequisites,
             teaches: page.syllabus.parts.map(p => topicName(p.title)),
             hasCourseInstance: instances,
-            review: reviews.length ? reviews.map(r => ({ '@id': r['@id'] })) : undefined,
+            review: reviews.length ? reviews : undefined,
         }),
-        ...reviews,
         ...photos.map(ph => ({
             '@type': 'ImageObject',
             '@id': id(`image-${ph.schemaId}`),
