@@ -1,5 +1,6 @@
 import type { CourseCode, LocationPageContent } from './types';
 import { validateLocationPage } from './validate';
+import { locationLinkGroups } from './directory';
 import ciaUae from './pages/cia-uae';
 import ciaSaudiArabia from './pages/cia-saudi-arabia';
 import ciaQatar from './pages/cia-qatar';
@@ -62,6 +63,14 @@ export function assertLocationPagesValid() {
         seen.add(page.slug);
         for (const err of validateLocationPage(page)) problems.push(`${page.slug}: ${err}`);
     }
+
+    // The footer links come from ./directory, kept apart so the client bundle
+    // stays small; make sure it lists exactly the published pages.
+    const pageKeys = new Set(locationPages.map(p => `${p.course}|${p.country}|/locations/${p.slug}`));
+    const linkKeys = new Set(locationLinkGroups.flatMap(g => g.links.map(l => `${l.course}|${l.country}|${l.href}`)));
+    for (const key of pageKeys) if (!linkKeys.has(key)) problems.push(`directory.ts: no footer link for ${key}`);
+    for (const key of linkKeys) if (!pageKeys.has(key)) problems.push(`directory.ts: footer link matches no page: ${key}`);
+
     if (problems.length) {
         throw new Error(`Location page content does not meet the brief:\n  ${problems.join('\n  ')}`);
     }
