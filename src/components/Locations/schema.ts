@@ -43,6 +43,10 @@ const COUNTRY_NAMES: Record<string, string> = {
     kw: 'Kuwait',
     om: 'Oman',
     bh: 'Bahrain',
+    gb: 'United Kingdom',
+    ie: 'Ireland',
+    us: 'United States',
+    ca: 'Canada',
 };
 
 /** GPC owns the photos on these pages (confirmed by the site owner). */

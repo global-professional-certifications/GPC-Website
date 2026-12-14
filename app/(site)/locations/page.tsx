@@ -10,8 +10,8 @@ import type { CourseCode } from '../../../src/content/locations/types';
  */
 
 export const metadata: Metadata = {
-    title: 'CIA, CISA & IAP Courses in the Middle East | GPC',
-    description: 'Find CIA, CISA and IAP certification training for professionals in the UAE, Saudi Arabia, Qatar, Kuwait, Oman and Bahrain with Global Professional Certifications.',
+    title: 'CIA, CISA & IAP Courses by Location | GPC',
+    description: 'Find CIA, CISA and IAP certification training for professionals in the UAE, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain, the UK, Ireland, the USA and Canada with Global Professional Certifications.',
     alternates: { canonical: '/locations' },
 };
 
@@ -25,7 +25,7 @@ export default function Page() {
                     Courses by <span className="text-brand-blue font-normal italic">Location</span>
                 </h1>
                 <p className="mt-4 text-gray-600 text-sm md:text-base max-w-2xl">
-                    Certification training for professionals across the Middle East, with live online classes and mentor support.
+                    Certification training for professionals across the Middle East, the UK, Ireland, the USA and Canada, with live online classes and mentor support.
                 </p>
 
                 {COURSE_ORDER.map(code => {
