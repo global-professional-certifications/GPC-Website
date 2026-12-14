@@ -358,7 +358,8 @@ const iapUsa: LocationPageContent = {
                 description: "Live weekend classes online with recorded lessons, PPT notes and MCQs on the GPC LMS, plus mock tests and MCQ discussions.",
                 mode: 'Online',
                 days: ['Saturday', 'Sunday'],
-                timezone: 'America/New_York',
+                // No timezone: classes follow an India-based schedule and the country spans
+                // several time zones (advisors confirm local timing), so none is stated.
             },
         ],
     },

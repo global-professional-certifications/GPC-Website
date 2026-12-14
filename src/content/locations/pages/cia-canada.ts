@@ -340,7 +340,8 @@ const ciaCanada: LocationPageContent = {
                 description: "Live weekend classes online with recorded sessions, Gleim study material on the 2025 syllabus and mentor support.",
                 mode: 'Online',
                 days: ['Saturday', 'Sunday'],
-                timezone: 'America/Toronto',
+                // No timezone: classes follow an India-based schedule and the country spans
+                // several time zones (advisors confirm local timing), so none is stated.
             },
         ],
     },

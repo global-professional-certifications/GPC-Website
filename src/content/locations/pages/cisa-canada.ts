@@ -366,7 +366,8 @@ const cisaCanada: LocationPageContent = {
                 description: 'Live weekend classes online with recorded sessions, PPT notes and practice MCQs on the GPC LMS.',
                 mode: 'Online',
                 days: ['Saturday', 'Sunday'],
-                timezone: 'America/Toronto',
+                // No timezone: classes follow an India-based schedule and the country spans
+                // several time zones (advisors confirm local timing), so none is stated.
             },
         ],
     },
