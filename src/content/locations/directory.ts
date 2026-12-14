@@ -31,6 +31,10 @@ const COUNTRIES: { name: string; slug: string }[] = [
     { name: 'Kuwait', slug: 'kuwait' },
     { name: 'Oman', slug: 'oman' },
     { name: 'Bahrain', slug: 'bahrain' },
+    { name: 'UK', slug: 'uk' },
+    { name: 'Ireland', slug: 'ireland' },
+    { name: 'USA', slug: 'usa' },
+    { name: 'Canada', slug: 'canada' },
 ];
 
 const COURSES: { code: CourseCode; short: string; slugPrefix: string }[] = [

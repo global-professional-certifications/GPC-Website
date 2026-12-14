@@ -19,6 +19,18 @@ import iapQatar from './pages/iap-qatar';
 import iapKuwait from './pages/iap-kuwait';
 import iapOman from './pages/iap-oman';
 import iapBahrain from './pages/iap-bahrain';
+import ciaUk from './pages/cia-uk';
+import ciaIreland from './pages/cia-ireland';
+import ciaUsa from './pages/cia-usa';
+import ciaCanada from './pages/cia-canada';
+import cisaUk from './pages/cisa-uk';
+import cisaIreland from './pages/cisa-ireland';
+import cisaUsa from './pages/cisa-usa';
+import cisaCanada from './pages/cisa-canada';
+import iapUk from './pages/iap-uk';
+import iapIreland from './pages/iap-ireland';
+import iapUsa from './pages/iap-usa';
+import iapCanada from './pages/iap-canada';
 
 /**
  * Every published location page. Add a page by creating its file in ./pages
@@ -44,6 +56,18 @@ export const locationPages: LocationPageContent[] = [
     iapKuwait,
     iapOman,
     iapBahrain,
+    ciaUk,
+    ciaIreland,
+    ciaUsa,
+    ciaCanada,
+    cisaUk,
+    cisaIreland,
+    cisaUsa,
+    cisaCanada,
+    iapUk,
+    iapIreland,
+    iapUsa,
+    iapCanada,
 ];
 
 export const getLocationPage = (slug: string) => locationPages.find(p => p.slug === slug);
