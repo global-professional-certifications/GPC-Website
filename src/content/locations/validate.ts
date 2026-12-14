@@ -1,4 +1,5 @@
 import type { BriefRule, LocationPageContent, Table } from './types';
+import { COUNTRY_NAMES } from './countries';
 
 /**
  * Checks a location page against the marketing brief's rules. Returns a list
@@ -11,6 +12,9 @@ import type { BriefRule, LocationPageContent, Table } from './types';
 
 const words = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
 const plain = (s: string) => s.replace(/\*/g, '');
+
+/** A real calendar date written as YYYY-MM-DD. */
+const isIsoDate = (d?: string) => !!d && /^\d{4}-\d{2}-\d{2}$/.test(d) && new Date(`${d}T00:00:00Z`).toISOString().startsWith(d);
 
 const tableText = (t: Table) => [...t.columns, ...t.rows.flat()];
 
@@ -84,6 +88,28 @@ export function validateLocationPage(p: LocationPageContent): string[] {
     for (const kw of p.seo.keywords) {
         const n = countOccurrences(text, kw);
         if (n < 2) errors.push(`keyword "${kw}": used ${n} time(s) (needs at least 2)`);
+    }
+
+    // Structured data (components/Locations/schema.ts): every page carries its
+    // own schema block with real dates, and a country the schema can name.
+    if (!COUNTRY_NAMES[p.countryCode]) errors.push(`countryCode "${p.countryCode}": not listed in countries.ts`);
+    const s = p.schema;
+    if (!s) {
+        errors.push('schema: missing (copy the block from another page of the same course and adapt it)');
+    } else {
+        if (!isIsoDate(s.datePublished)) errors.push('schema.datePublished: needs a YYYY-MM-DD date');
+        if (s.dateModified !== undefined && !isIsoDate(s.dateModified)) errors.push('schema.dateModified: needs a YYYY-MM-DD date');
+        if (isIsoDate(s.datePublished) && isIsoDate(s.dateModified) && s.dateModified! < s.datePublished!) errors.push('schema.dateModified: earlier than datePublished');
+        if (!s.courseDescription?.trim()) errors.push('schema.courseDescription: missing');
+        if (!s.audience?.trim()) errors.push('schema.audience: missing');
+        if (!s.prerequisites?.trim()) errors.push('schema.prerequisites: missing');
+        if (!s.instances?.length) errors.push('schema.instances: needs at least one batch');
+        const keys = new Set<string>();
+        for (const inst of s.instances ?? []) {
+            if (keys.has(inst.key)) errors.push(`schema.instances: duplicate key "${inst.key}"`);
+            keys.add(inst.key);
+            for (const d of [inst.startDate, inst.endDate]) if (d !== undefined && !isIsoDate(d)) errors.push(`schema.instances[${inst.key}]: "${d}" is not a YYYY-MM-DD date`);
+        }
     }
 
     return errors;
