@@ -158,19 +158,16 @@ export default function Footer() {
                 </div>
 
                 {/* COURSES BY LOCATION: one column per course */}
-                <nav aria-labelledby="footer-locations-heading" className="mt-14 pt-10 border-t border-gray-800">
-                    <p id="footer-locations-heading" className="text-sm uppercase tracking-widest mb-6">
-                        Courses by Location
-                    </p>
+                <nav aria-label="Courses by location" className="mt-14 pt-10 border-t border-gray-800">
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-8">
                         {locationLinkGroups.map((group) => (
-                            <ul key={group.course} className="space-y-3">
+                            <ul key={group.course} className="space-y-2">
                                 {group.links.map((link) => (
                                     <li key={link.href}>
                                         <NavLink
                                             to={link.href}
                                             className={({ isActive }) =>
-                                                `text-sm ${isActive ? "text-brand-purple" : "text-gray-400"} hover:text-brand-purple transition-colors duration-300 inline-block`
+                                                `text-xs ${isActive ? "text-brand-purple" : "text-gray-400"} hover:text-brand-purple transition-colors duration-300 inline-block`
                                             }
                                         >
                                             {link.label}

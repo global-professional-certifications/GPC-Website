@@ -1,6 +1,7 @@
 import arpitGargImage from '../../assets/about/arpit-garg.webp';
 import { BASE_URL } from '../Schema/schemas';
 import { COURSE_NAMES } from '../../content/locations';
+import { COUNTRY_NAMES } from '../../content/locations/countries';
 import type { CourseCode, LocationPageContent } from '../../content/locations/types';
 import type { CourseAchievements, Photo } from './achievements';
 
@@ -34,16 +35,6 @@ const ORG_ID = `${BASE_URL}/#organization`;
 const WEBSITE_ID = `${BASE_URL}/#website`;
 const PERSON_ID = `${BASE_URL}/#arpit-garg`;
 const RISKMAN_ID = 'https://www.riskman.in/#organization';
-
-/** ISO 3166-1 alpha-2 code (LocationPageContent.countryCode) -> official country name. */
-const COUNTRY_NAMES: Record<string, string> = {
-    ae: 'United Arab Emirates',
-    sa: 'Saudi Arabia',
-    qa: 'Qatar',
-    kw: 'Kuwait',
-    om: 'Oman',
-    bh: 'Bahrain',
-};
 
 /** GPC owns the photos on these pages (confirmed by the site owner). */
 const PHOTO_CREDIT = 'Global Professional Certifications';
