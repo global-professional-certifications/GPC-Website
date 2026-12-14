@@ -35,7 +35,7 @@ import type { LocationPageContent } from '../types';
  *    not be checked first-hand, so no cyber or IT audit row is quoted.
  * Not claimed: a named PSI test centre in Saudi Arabia (not verified), any GPC
  * office or classroom in Saudi Arabia, any Saudi learner. GPC claims (ISACA
- * ATO, Dubai in-person cohort, weekend live classes, LMS, Arpit Garg CA CIA
+ * ATO, weekend live classes, LMS, Arpit Garg CA CIA
  * CISA, 1,500+ professionals, 2–3 months typical study time) come from
  * content already on this site (see cisa-uae.ts).
  */
@@ -121,7 +121,7 @@ const cisaSaudiArabia: LocationPageContent = {
 
     accreditation: {
         heading: 'Our Standing with *ISACA*',
-        paragraph: 'GPC is an ISACA Accredited Training Organization (ATO), recognised for CISA training aligned with ISACA’s standards. Saudi learners join our live weekend classes online and keep recorded sessions, PPT notes and practice MCQs on our LMS. If you can travel, our in-person Dubai cohort adds the digital ISACA Review Book, Question Bank and an exam voucher.',
+        paragraph: 'GPC is an ISACA Accredited Training Organization (ATO), recognised for CISA training aligned with ISACA’s standards. Saudi learners join our live weekend classes online and keep recorded sessions, PPT notes and practice MCQs on our LMS.',
         whyItMatters: 'Why it matters: an accredited provider is expected to keep its teaching in step with ISACA, which sets the exam. Before you sign up with any CISA training institute in Saudi Arabia, ask whether it is an ATO and which content outline it teaches; the answer tells you whether your evenings go on tested material or on old notes.',
     },
 
@@ -321,7 +321,7 @@ const cisaSaudiArabia: LocationPageContent = {
         },
         {
             question: 'What are the CISA course fees in Saudi Arabia with GPC?',
-            answer: 'The fee depends on the batch and on whether you join online or travel to our Dubai cohort. Our advisors send the current CISA course fees in Saudi Arabia with a clear list of what is included; use the Get Started button to ask.',
+            answer: 'The fee depends on the batch you join. Our advisors send the current CISA course fees in Saudi Arabia with a clear list of what is included; use the Get Started button to ask.',
         },
         {
             question: 'Can I sit the CISA exam from home in Saudi Arabia?',
@@ -353,9 +353,11 @@ const cisaSaudiArabia: LocationPageContent = {
         },
     ],
 
-    // Same schema as cisa-uae.ts (marketing brief), for Saudi Arabia. No Dubai cohort instance:
-    // the in-person cohort is a UAE offering. Add batch dates and class times once confirmed.
+    // Same schema as cisa-uae.ts (marketing brief), for Saudi Arabia: online classes only (the
+    // in-person Dubai cohort was dropped 2026-12-14). Add batch dates and class times once confirmed.
     schema: {
+        datePublished: '2026-12-04',
+        dateModified: '2026-12-14',
         courseDescription: 'CISA course in Saudi Arabia from an ISACA Accredited Training Organization: live weekend classes online, all five ISACA domains taught by a CISA-qualified mentor, with support to plan your exam.',
         audience: 'IT auditors, technology risk, cyber security and GRC professionals in Saudi Arabia',
         prerequisites: 'None to sit the exam. CISA certification requires 5 years of relevant IS audit, control, assurance or security experience, of which up to 3 years can be waived.',
@@ -369,6 +371,12 @@ const cisaSaudiArabia: LocationPageContent = {
                 timezone: 'Asia/Riyadh',
             },
         ],
+    },
+
+    // Visible copy is fixed by marketing; see types.ts.
+    briefExceptions: {
+        rules: ['accreditation.paragraph'],
+        reason: "The in-person Dubai cohort was dropped (2026-12-14). Its wording was removed and the visible copy cannot be rewritten, so this text is shorter than the brief asks.",
     },
 };
 

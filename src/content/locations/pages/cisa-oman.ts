@@ -34,7 +34,7 @@ import type { LocationPageContent } from '../types';
  * salary table quotes no OMR figures, as on cia-oman.ts.
  * PSI test-centre availability in Muscat could not be confirmed: phrased as
  * "check PSI's scheduler", with remote proctoring as the fallback.
- * GPC claims (ISACA ATO, Dubai in-person cohort, weekend live classes, LMS,
+ * GPC claims (ISACA ATO, weekend live classes, LMS,
  * mentor credentials, 1,500+ professionals, 2–3 months typical study time)
  * come from content already on this site, as listed in cisa-uae.ts. No Oman
  * office and no Oman learners are claimed.
@@ -122,7 +122,7 @@ const cisaOman: LocationPageContent = {
 
     accreditation: {
         heading: 'GPC and *ISACA*: Our Accreditation',
-        paragraph: "Global Professional Certifications is an ISACA Accredited Training Organization (ATO), recognised for CISA training aligned with ISACA's standards. Learners in Oman join our live online classes, with recorded sessions, PPT notes and practice MCQs on our LMS. Our in-person cohort, with ISACA's review book, question bank and exam voucher, runs in Dubai.",
+        paragraph: "Global Professional Certifications is an ISACA Accredited Training Organization (ATO), recognised for CISA training aligned with ISACA's standards. Learners in Oman join our live online classes, with recorded sessions, PPT notes and practice MCQs on our LMS.",
         whyItMatters: "Why it matters: an accredited provider is expected to teach to ISACA's current exam content outline, not to notes written for an older version. Ask any CISA training institute in Oman which outline its material follows and whether it is an ISACA ATO. Those two answers decide whether your weekends go on tested content.",
     },
 
@@ -355,9 +355,11 @@ const cisaOman: LocationPageContent = {
         },
     ],
 
-    // Same schema as cisa-uae.ts (marketing brief), for Oman. No Dubai cohort instance:
-    // the in-person cohort is a UAE offering. Add batch dates and class times once confirmed.
+    // Same schema as cisa-uae.ts (marketing brief), for Oman: online classes only (the
+    // in-person Dubai cohort was dropped 2026-12-14). Add batch dates and class times once confirmed.
     schema: {
+        datePublished: '2026-12-04',
+        dateModified: '2026-12-14',
         courseDescription: 'CISA course in Oman from an ISACA Accredited Training Organization: live weekend classes online, all five ISACA domains taught by a CISA-qualified mentor, with support to plan your exam.',
         audience: 'IT auditors, technology risk, cyber security and GRC professionals in Oman',
         prerequisites: 'None to sit the exam. CISA certification requires 5 years of relevant IS audit, control, assurance or security experience, of which up to 3 years can be waived.',
@@ -371,6 +373,12 @@ const cisaOman: LocationPageContent = {
                 timezone: 'Asia/Muscat',
             },
         ],
+    },
+
+    // Visible copy is fixed by marketing; see types.ts.
+    briefExceptions: {
+        rules: ['accreditation.paragraph'],
+        reason: "The in-person Dubai cohort was dropped (2026-12-14). Its wording was removed and the visible copy cannot be rewritten, so this text is shorter than the brief asks.",
     },
 };
 

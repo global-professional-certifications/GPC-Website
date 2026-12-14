@@ -34,8 +34,8 @@ import type { LocationPageContent } from '../types';
  *    inconsistent ranges across snapshots, so it is not used.
  * Dropped: an ISACA Kuwait chapter (no official chapter page found) and PSI
  * test-centre locations in Kuwait (not verifiable; the page tells candidates to
- * check PSI's scheduler). GPC claims match cisa-uae.ts; the in-person cohort is
- * in Dubai and no GPC office in Kuwait is claimed.
+ * check PSI's scheduler). GPC claims match cisa-uae.ts (online classes only) and
+ * no GPC office in Kuwait is claimed.
  */
 
 const ISACA_CISA = 'https://www.isaca.org/credentialing/cisa';
@@ -118,7 +118,7 @@ const cisaKuwait: LocationPageContent = {
 
     accreditation: {
         heading: 'GPC and *ISACA*: What the Accreditation Means',
-        paragraph: "Global Professional Certifications is an ISACA Accredited Training Organization (ATO), recognised for CISA training aligned with ISACA's standards. Kuwait learners join live online batches, with recordings, PPT notes and practice MCQs on our LMS. Those who can travel may join our in-person Dubai cohort, which includes ISACA materials and an exam voucher.",
+        paragraph: "Global Professional Certifications is an ISACA Accredited Training Organization (ATO), recognised for CISA training aligned with ISACA's standards. Kuwait learners join live online batches, with recordings, PPT notes and practice MCQs on our LMS.",
         whyItMatters: "Why it matters: an accredited provider is expected to teach to ISACA's current outline, so your preparation tracks the exam you will actually sit. That is the first question to put to any CISA training institute in Kuwait, before price or schedule, because outdated notes cost more time than they save.",
     },
 
@@ -353,9 +353,11 @@ const cisaKuwait: LocationPageContent = {
         },
     ],
 
-    // Same schema as cisa-uae.ts (marketing brief), for Kuwait. No Dubai cohort instance:
-    // the in-person cohort is a UAE offering. Add batch dates and class times once confirmed.
+    // Same schema as cisa-uae.ts (marketing brief), for Kuwait: online classes only (the
+    // in-person Dubai cohort was dropped 2026-12-14). Add batch dates and class times once confirmed.
     schema: {
+        datePublished: '2026-12-04',
+        dateModified: '2026-12-14',
         courseDescription: 'CISA course in Kuwait from an ISACA Accredited Training Organization: live weekend classes online, all five ISACA domains taught by a CISA-qualified mentor, with support to plan your exam.',
         audience: 'IT auditors, technology risk, cyber security and GRC professionals in Kuwait',
         prerequisites: 'None to sit the exam. CISA certification requires 5 years of relevant IS audit, control, assurance or security experience, of which up to 3 years can be waived.',
@@ -369,6 +371,12 @@ const cisaKuwait: LocationPageContent = {
                 timezone: 'Asia/Kuwait',
             },
         ],
+    },
+
+    // Visible copy is fixed by marketing; see types.ts.
+    briefExceptions: {
+        rules: ['accreditation.paragraph'],
+        reason: "The in-person Dubai cohort was dropped (2026-12-14). Its wording was removed and the visible copy cannot be rewritten, so this text is shorter than the brief asks.",
     },
 };
 

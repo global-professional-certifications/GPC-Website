@@ -333,6 +333,26 @@ const ciaBahrain: LocationPageContent = {
             answer: 'Yes, the CIA is offered in Arabic, moving to the 2025 syllabus on 28 December 2026. You have 3 years from acceptance to pass all parts. Any CIA certification course Bahrain candidates choose should match the language and syllabus version they will sit.',
         },
     ],
+
+    // JSON-LD values (see components/Locations/schema.ts). Batch dates and class
+    // times are not published yet: add them here once confirmed.
+    schema: {
+        datePublished: '2026-12-04',
+        dateModified: '2026-12-08',
+        courseDescription: "CIA course in Bahrain from an IIA India Authorized Learning Partner: live weekend classes online, Gleim study material on the 2025 syllabus and a CA, CIA, CISA mentor who guides you through all three exam parts.",
+        audience: "Internal auditors, external auditors moving in-house, and finance, risk and compliance professionals in Bahrain",
+        prerequisites: "Set by The IIA: a bachelor's degree with 2 years of internal audit or related experience, or a master's degree with 1 year. Candidates without a degree qualify through an active IAP.",
+        instances: [
+            {
+                key: 'online',
+                name: "CIA Online Live Weekend Batch for Bahrain",
+                description: "Live weekend classes online with recorded sessions, Gleim study material on the 2025 syllabus and mentor support.",
+                mode: 'Online',
+                days: ['Saturday', 'Sunday'],
+                timezone: 'Asia/Bahrain',
+            },
+        ],
+    },
 };
 
 export default ciaBahrain;

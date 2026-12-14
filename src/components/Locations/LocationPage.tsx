@@ -6,7 +6,7 @@ import MentorShowcase from '../About/MentorShowcase';
 import GoogleReviews from '../GoogleReviews/GoogleReviews';
 import { testimonials } from '../Testimonials/TestimonialsShowcase';
 import { cisaTestimonials } from '../Testimonials/cisaTestimonials';
-import { SchemaMarkup, getFAQSchema } from '../Schema';
+import { SchemaMarkup } from '../Schema';
 import { buildLocationSchema } from './schema';
 import ExceptionalPerformances from '../SuccessStories/ExceptionalPerformances';
 import { ACHIEVEMENTS } from './achievements';
@@ -65,7 +65,8 @@ export default function LocationPage({ page, exceptionalPerformers = [] }: { pag
 
     return (
         <article className="font-poppins">
-            <SchemaMarkup schema={[buildLocationSchema(page, schemaReviews, achievements), getFAQSchema(page.faqs)]} />
+            {/* One @graph, FAQPage included (linked from the WebPage via hasPart). */}
+            <SchemaMarkup schema={buildLocationSchema(page, schemaReviews, achievements)} />
 
             {/* Hero + statistics */}
             <div className="relative">

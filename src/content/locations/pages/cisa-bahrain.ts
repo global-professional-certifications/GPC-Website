@@ -33,7 +33,7 @@ import type { LocationPageContent } from '../types';
  *    2026 states Bahrain ranges are closely comparable to the UAE's.
  * Not claimed (could not verify): a PSI test centre address in Bahrain, a
  * 2025 Bahrain cybersecurity law, Tamkeen funding for CISA, chapter dues.
- * GPC claims (ISACA ATO, Dubai in-person cohort, weekend live classes, LMS,
+ * GPC claims (ISACA ATO, weekend live classes, LMS,
  * Arpit Garg CA CIA CISA, 1,500+ professionals, 2-3 months typical study time)
  * come from content already published on this site. No Bahrain office or
  * classroom is claimed.
@@ -122,7 +122,7 @@ const cisaBahrain: LocationPageContent = {
 
     accreditation: {
         heading: 'GPC and *ISACA*: Our Accreditation',
-        paragraph: 'GPC is an ISACA Accredited Training Organization (ATO), recognised for CISA training aligned with ISACA\'s standards. Bahrain learners join our live online weekend batches and get recorded sessions, PPT notes and practice MCQs on our LMS. Prefer a classroom? Our in-person cohort runs in Dubai, a short flight away, with official ISACA study material.',
+        paragraph: 'GPC is an ISACA Accredited Training Organization (ATO), recognised for CISA training aligned with ISACA\'s standards. Bahrain learners join our live online weekend batches and get recorded sessions, PPT notes and practice MCQs on our LMS.',
         whyItMatters: 'Why it matters: an accredited provider is expected to teach to ISACA\'s current content outline rather than recycled notes. Before you pay any CISA training institute in Bahrain, ask two things: is it an ISACA ATO, and does it teach the August 2024 outline? The answers decide whether your evenings go on what is actually tested.',
     },
 
@@ -296,7 +296,6 @@ const cisaBahrain: LocationPageContent = {
             { title: 'An ISACA Accredited Training Organization', text: 'ISACA recognises GPC as an ATO, so our CISA teaching is expected to stay aligned with its standards.' },
             { title: 'Taught by a CISA holder', text: 'Arpit Garg (CA, CIA, CISA) leads the classes, with 6+ years of mentoring and 1,500+ professionals mentored.' },
             { title: 'Live online from Bahrain', text: 'Our CISA online training in Bahrain runs at weekends, and every session is recorded for weeks when testing cycles run late.' },
-            { title: 'A classroom option nearby', text: 'If you prefer to learn in person, our Dubai cohort runs five intensive weekday sessions for a limited group of 25.' },
             { title: 'Frameworks you will meet at work', text: 'Domains are linked to COBIT, ISO 27001, NIST and real audit cases, not taught as isolated theory.' },
             { title: 'Help beyond the last class', text: 'Mock exam reviews and guidance on your ISACA experience application continue after the sessions end.' },
         ],
@@ -304,7 +303,7 @@ const cisaBahrain: LocationPageContent = {
 
     enquiry: {
         heading: 'Ask About the Next *CISA Batch* from Bahrain',
-        paragraph: 'Share your role and years of experience, and we will send the next online batch dates, Dubai cohort dates, the programme fee and a study plan for your CISA training in Bahrain.',
+        paragraph: 'Share your role and years of experience, and we will send the next online batch dates, the programme fee and a study plan for your CISA training in Bahrain.',
     },
 
     testimonials: {
@@ -329,7 +328,7 @@ const cisaBahrain: LocationPageContent = {
         },
         {
             question: 'What are the CISA course fees in Bahrain at GPC?',
-            answer: 'It depends on whether you join the online weekend batch or travel for the in-person Dubai cohort. Our advisors share the current CISA course fees in Bahrain and what each option includes; use the Get Started button to request them.',
+            answer: 'It depends on the online weekend batch you join. Our advisors share the current CISA course fees in Bahrain and what is included; use the Get Started button to request them.',
         },
         {
             question: 'Can I take the CISA exam from home in Bahrain?',
@@ -361,9 +360,11 @@ const cisaBahrain: LocationPageContent = {
         },
     ],
 
-    // Same schema as cisa-uae.ts (marketing brief), for Bahrain. No Dubai cohort instance:
-    // the in-person cohort is a UAE offering. Add batch dates and class times once confirmed.
+    // Same schema as cisa-uae.ts (marketing brief), for Bahrain: online classes only (the
+    // in-person Dubai cohort was dropped 2026-12-14). Add batch dates and class times once confirmed.
     schema: {
+        datePublished: '2026-12-04',
+        dateModified: '2026-12-14',
         courseDescription: 'CISA course in Bahrain from an ISACA Accredited Training Organization: live weekend classes online, all five ISACA domains taught by a CISA-qualified mentor, with support to plan your exam.',
         audience: 'IT auditors, technology risk, cyber security and GRC professionals in Bahrain',
         prerequisites: 'None to sit the exam. CISA certification requires 5 years of relevant IS audit, control, assurance or security experience, of which up to 3 years can be waived.',
@@ -377,6 +378,12 @@ const cisaBahrain: LocationPageContent = {
                 timezone: 'Asia/Bahrain',
             },
         ],
+    },
+
+    // Visible copy is fixed by marketing; see types.ts.
+    briefExceptions: {
+        rules: ['accreditation.paragraph', 'whyGpc.points'],
+        reason: "The in-person Dubai cohort was dropped (2026-12-14). Its wording was removed and the visible copy cannot be rewritten, so this text is shorter than the brief asks.",
     },
 };
 

@@ -102,7 +102,17 @@ export interface LocationPageContent {
      * is left out of the markup when unset; see components/Locations/schema.ts.
      */
     schema?: SchemaDetails;
+
+    /**
+     * Brief rules this page may miss, with the reason. Only for copy that had
+     * to lose wording it cannot replace (visible text is fixed by marketing).
+     * Keep it rare: every other rule is still enforced. See validate.ts.
+     */
+    briefExceptions?: { rules: BriefRule[]; reason: string };
 }
+
+/** Brief rules a page can be excused from via `briefExceptions`. */
+export type BriefRule = 'hero.intro' | 'accreditation.paragraph' | 'whyGpc.points';
 
 export type Weekday = 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday' | 'Sunday';
 
