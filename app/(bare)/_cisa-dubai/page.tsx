@@ -1,3 +1,9 @@
+/*
+ * DISABLED 2026-12-14: the in-person Dubai CISA cohort was dropped.
+ * The leading _ in this folder name keeps Next.js from serving the route;
+ * next.config.js 301-redirects the old URL to the CISA UAE location page.
+ * To restore: rename the folder back (remove the _) and drop the redirect.
+ */
 import type { Metadata } from 'next';
 import DubaiCisaLandingPage from '../../../src/components/LandingPages/DubaiCisaLandingPage';
 

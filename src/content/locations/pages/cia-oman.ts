@@ -319,6 +319,26 @@ const ciaOman: LocationPageContent = {
             answer: "For an internal audit career, usually yes. Listed companies must have their internal audit system reviewed by the audit committee, the FSA has pointed functions to the Global Internal Audit Standards, and the CIA was the certification Omani audit heads held most often in the IIA Oman 2022 survey. A CIA course in Oman is the most direct preparation for that path.",
         },
     ],
+
+    // JSON-LD values (see components/Locations/schema.ts). Batch dates and class
+    // times are not published yet: add them here once confirmed.
+    schema: {
+        datePublished: '2026-12-04',
+        dateModified: '2026-12-08',
+        courseDescription: "CIA course in Oman from an IIA India Authorized Learning Partner: live weekend classes online, Gleim study material on the 2025 syllabus and a CA, CIA, CISA mentor who guides you through all three exam parts.",
+        audience: "Internal auditors, external auditors moving in-house, and finance, risk and compliance professionals in Oman",
+        prerequisites: "Set by The IIA: a bachelor's degree with 2 years of internal audit or related experience, or a master's degree with 1 year. Candidates without a degree qualify through an active IAP.",
+        instances: [
+            {
+                key: 'online',
+                name: "CIA Online Live Weekend Batch for Oman",
+                description: "Live weekend classes online with recorded sessions, Gleim study material on the 2025 syllabus and mentor support.",
+                mode: 'Online',
+                days: ['Saturday', 'Sunday'],
+                timezone: 'Asia/Muscat',
+            },
+        ],
+    },
 };
 
 export default ciaOman;

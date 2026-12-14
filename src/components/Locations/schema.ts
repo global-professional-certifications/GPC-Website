@@ -10,9 +10,9 @@ import type { CourseAchievements, Photo } from './achievements';
  * the CISA UAE page. Rest of the pages will follow the same schema").
  *
  * Nodes: WebPage, the credential and its issuing body, RiskMan Consulting,
- * Arpit Garg (Person), the Course with its instances (and its reviews, see
- * below), and the accreditation photos (ImageObject). The FAQPage is emitted
- * separately by LocationPage.
+ * Arpit Garg (Person), the target Country, the Course with its offer, syllabus
+ * and instances (and its reviews, see below), the accreditation photos
+ * (ImageObject) and the page's FAQs (FAQPage, linked from the WebPage).
  *
  * Reviews: Google treats a Review as invalid for review snippets unless it has
  * a reviewRating or a review date (with the author). The testimonials have
@@ -34,6 +34,19 @@ const ORG_ID = `${BASE_URL}/#organization`;
 const WEBSITE_ID = `${BASE_URL}/#website`;
 const PERSON_ID = `${BASE_URL}/#arpit-garg`;
 const RISKMAN_ID = 'https://www.riskman.in/#organization';
+
+/** ISO 3166-1 alpha-2 code (LocationPageContent.countryCode) -> official country name. */
+const COUNTRY_NAMES: Record<string, string> = {
+    ae: 'United Arab Emirates',
+    sa: 'Saudi Arabia',
+    qa: 'Qatar',
+    kw: 'Kuwait',
+    om: 'Oman',
+    bh: 'Bahrain',
+};
+
+/** GPC owns the photos on these pages (confirmed by the site owner). */
+const PHOTO_CREDIT = 'Global Professional Certifications';
 
 interface CredentialInfo {
     issuer: { key: string; name: string; alternateName: string; url: string };
@@ -87,8 +100,11 @@ export function buildLocationSchema(page: LocationPageContent, testimonials: Sch
     const credentialId = `${BASE_URL}/#credential-${page.course}`;
     const issuerId = `${BASE_URL}/#${cred.issuer.key}`;
     const courseId = id('course');
+    const faqId = id('faq');
+    const countryId = `${BASE_URL}/#country-${page.countryCode}`;
 
     const photos: Photo[] = achievements ? [...(achievements.heroImage ? [achievements.heroImage] : []), ...achievements.photos] : [];
+    const primaryImageId = photos[0] ? id(`image-${photos[0].schemaId}`) : undefined;
 
     // Nested in the Course (so itemReviewed is implied), and only the ones Google can validate.
     const reviews = testimonials
@@ -154,9 +170,17 @@ export function buildLocationSchema(page: LocationPageContent, testimonials: Sch
             breadcrumb: { '@id': id('breadcrumb') },
             about: { '@id': credentialId },
             mainEntity: { '@id': courseId },
-            primaryImageOfPage: photos[0] ? { '@id': id(`image-${photos[0].schemaId}`) } : undefined,
+            primaryImageOfPage: primaryImageId ? { '@id': primaryImageId } : undefined,
             mentions: { '@id': issuerId },
+            spatialCoverage: { '@id': countryId },
+            hasPart: page.faqs.length ? { '@id': faqId } : undefined,
         }),
+        {
+            '@type': 'Country',
+            '@id': countryId,
+            name: COUNTRY_NAMES[page.countryCode] ?? page.country,
+            identifier: page.countryCode.toUpperCase(),
+        },
         {
             '@type': 'Organization',
             '@id': issuerId,
@@ -192,6 +216,7 @@ export function buildLocationSchema(page: LocationPageContent, testimonials: Sch
             knowsAbout: [
                 COURSE_NAMES.cisa.full,
                 COURSE_NAMES.cia.full,
+                COURSE_NAMES.iap.full,
                 'IT audit',
                 'Internal audit',
                 'Certification exam preparation',
@@ -212,13 +237,31 @@ export function buildLocationSchema(page: LocationPageContent, testimonials: Sch
             description: extra.courseDescription ?? page.seo.description,
             url,
             inLanguage: 'en',
+            image: primaryImageId ? { '@id': primaryImageId } : undefined,
             provider: { '@id': ORG_ID },
-            instructor: { '@id': PERSON_ID },
+            // Paid course; the fee itself is shared by advisors, so no price is published.
+            offers: {
+                '@type': 'Offer',
+                category: 'Paid',
+                url,
+                eligibleRegion: { '@id': countryId },
+            },
+            // No `instructor` here: schema.org defines it on CourseInstance, not
+            // Course. The mentor is linked through each instance instead.
             about: { '@id': credentialId },
             educationalLevel: 'Professional certification preparation',
-            audience: extra.audience ? { '@type': 'EducationalAudience', educationalRole: extra.audience } : undefined,
+            audience: clean({
+                '@type': 'EducationalAudience',
+                educationalRole: extra.audience,
+                geographicArea: { '@id': countryId },
+            }),
             coursePrerequisites: extra.prerequisites,
             teaches: page.syllabus.parts.map(p => topicName(p.title)),
+            syllabusSections: page.syllabus.parts.map(p => ({
+                '@type': 'Syllabus',
+                name: p.title,
+                description: p.bullets.join('; '),
+            })),
             hasCourseInstance: instances,
             review: reviews.length ? reviews : undefined,
         }),
@@ -229,7 +272,24 @@ export function buildLocationSchema(page: LocationPageContent, testimonials: Sch
             contentUrl: abs(ph.src),
             caption: ph.caption,
             description: ph.alt,
+            width: ph.width,
+            height: ph.height,
+            creditText: PHOTO_CREDIT,
+            copyrightHolder: { '@id': ORG_ID },
+            copyrightNotice: `© ${PHOTO_CREDIT}`,
         })),
+        ...(page.faqs.length
+            ? [{
+                '@type': 'FAQPage',
+                '@id': faqId,
+                isPartOf: { '@id': id('webpage') },
+                mainEntity: page.faqs.map(faq => ({
+                    '@type': 'Question',
+                    name: faq.question,
+                    acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+                })),
+            }]
+            : []),
     ];
 
     return { '@context': 'https://schema.org', '@graph': graph };

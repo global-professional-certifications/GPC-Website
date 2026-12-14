@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import LocationPage from '../../../../src/components/Locations/LocationPage';
+import { ACHIEVEMENTS } from '../../../../src/components/Locations/achievements';
 import { assertLocationPagesValid, getLocationPage, locationPages } from '../../../../src/content/locations';
 import { client } from '../../../../src/lib/sanity/client';
 import { EXCEPTIONAL_QUERY } from '../../../../src/lib/sanity/successQueries';
@@ -31,13 +32,20 @@ export async function generateMetadata({ params }: RouteProps): Promise<Metadata
     if (!page) return {};
 
     const url = `/locations/${page.slug}`;
+
+    // Share preview: the course's hero photo; IAP has none, so it uses the GPC logo.
+    const hero = ACHIEVEMENTS[page.course]?.heroImage;
+    const image = hero
+        ? { url: hero.src, width: hero.width, height: hero.height, alt: hero.alt }
+        : { url: '/logo.png', alt: 'Global Professional Certifications' };
+
     return {
         title: page.seo.title,
         description: page.seo.description,
         keywords: page.seo.keywords,
         alternates: { canonical: url },
-        openGraph: { title: page.seo.title, description: page.seo.description, url, type: 'website' },
-        twitter: { card: 'summary_large_image', title: page.seo.title, description: page.seo.description },
+        openGraph: { title: page.seo.title, description: page.seo.description, url, type: 'website', images: [image] },
+        twitter: { card: 'summary_large_image', title: page.seo.title, description: page.seo.description, images: [image] },
     };
 }
 
