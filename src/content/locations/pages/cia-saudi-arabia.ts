@@ -332,6 +332,26 @@ const ciaSaudiArabia: LocationPageContent = {
             answer: 'If you plan to stay in internal audit, it usually is. The CMA now requires listed companies to run internal audit units, and the Hays Saudi Arabia Salary Guide 2026 puts Head of Internal Audit packages at SAR 50,000–75,000 a month. A CIA course in Saudi Arabia is the most direct route towards that role.',
         },
     ],
+
+    // JSON-LD values (see components/Locations/schema.ts). Batch dates and class
+    // times are not published yet: add them here once confirmed.
+    schema: {
+        datePublished: '2026-12-04',
+        dateModified: '2026-12-08',
+        courseDescription: "CIA course in Saudi Arabia from an IIA India Authorized Learning Partner: live weekend classes online, Gleim study material on the 2025 syllabus and a CA, CIA, CISA mentor who guides you through all three exam parts.",
+        audience: "Internal auditors, external auditors moving in-house, and finance, risk and compliance professionals in Saudi Arabia",
+        prerequisites: "Set by The IIA: a bachelor's degree with 2 years of internal audit or related experience, or a master's degree with 1 year. Candidates without a degree qualify through an active IAP.",
+        instances: [
+            {
+                key: 'online',
+                name: "CIA Online Live Weekend Batch for Saudi Arabia",
+                description: "Live weekend classes online with recorded sessions, Gleim study material on the 2025 syllabus and mentor support.",
+                mode: 'Online',
+                days: ['Saturday', 'Sunday'],
+                timezone: 'Asia/Riyadh',
+            },
+        ],
+    },
 };
 
 export default ciaSaudiArabia;

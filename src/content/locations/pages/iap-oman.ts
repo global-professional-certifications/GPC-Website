@@ -335,6 +335,26 @@ const iapOman: LocationPageContent = {
             answer: "Whether you compare online providers or an IAP training institute in Oman, check IIA learning-partner status, teaching on the current syllabus, who leads the live classes, access to recordings and MCQs, and a clear split between IIA fees and the provider's fee. That tells you more than any 'best IAP training provider in Oman' label, and it applies to every IAP certification course Oman institutes advertise.",
         },
     ],
+
+    // JSON-LD values (see components/Locations/schema.ts). Batch dates and class
+    // times are not published yet: add them here once confirmed.
+    schema: {
+        datePublished: '2026-12-04',
+        dateModified: '2026-12-08',
+        courseDescription: "IAP course in Oman from an IIA India Authorized Learning Partner: live weekend classes online, recorded lessons and MCQ practice for The IIA's 125-question entry-level exam, which also counts as CIA Part 1.",
+        audience: "Students, recent graduates and career changers starting out in internal audit in Oman",
+        prerequisites: "None. The IIA asks for no degree and no work experience, only a valid government-issued photo ID and an approved application.",
+        instances: [
+            {
+                key: 'online',
+                name: "IAP Online Live Weekend Batch for Oman",
+                description: "Live weekend classes online with recorded lessons, PPT notes and MCQs on the GPC LMS, plus mock tests and MCQ discussions.",
+                mode: 'Online',
+                days: ['Saturday', 'Sunday'],
+                timezone: 'Asia/Muscat',
+            },
+        ],
+    },
 };
 
 export default iapOman;

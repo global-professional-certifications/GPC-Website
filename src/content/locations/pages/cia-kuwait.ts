@@ -321,6 +321,26 @@ const ciaKuwait: LocationPageContent = {
             answer: 'If you plan to stay in internal audit, usually yes. CMA rules require listed companies to keep an internal audit function, banks answer to the Central Bank of Kuwait, and state entities face the State Audit Bureau, so demand for proven internal audit skills is built into the system. A CIA course in Kuwait is the most direct way to show those skills.',
         },
     ],
+
+    // JSON-LD values (see components/Locations/schema.ts). Batch dates and class
+    // times are not published yet: add them here once confirmed.
+    schema: {
+        datePublished: '2026-12-04',
+        dateModified: '2026-12-08',
+        courseDescription: "CIA course in Kuwait from an IIA India Authorized Learning Partner: live weekend classes online, Gleim study material on the 2025 syllabus and a CA, CIA, CISA mentor who guides you through all three exam parts.",
+        audience: "Internal auditors, external auditors moving in-house, and finance, risk and compliance professionals in Kuwait",
+        prerequisites: "Set by The IIA: a bachelor's degree with 2 years of internal audit or related experience, or a master's degree with 1 year. Candidates without a degree qualify through an active IAP.",
+        instances: [
+            {
+                key: 'online',
+                name: "CIA Online Live Weekend Batch for Kuwait",
+                description: "Live weekend classes online with recorded sessions, Gleim study material on the 2025 syllabus and mentor support.",
+                mode: 'Online',
+                days: ['Saturday', 'Sunday'],
+                timezone: 'Asia/Kuwait',
+            },
+        ],
+    },
 };
 
 export default ciaKuwait;

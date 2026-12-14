@@ -1,4 +1,12 @@
 import { BASE_URL } from './schemas';
+// The lightweight footer link list, not ../../content/locations: this module
+// also runs in the browser (BreadcrumbsSEO), so it must not pull in page copy.
+import { locationLinkGroups } from '../../content/locations/directory';
+
+/** "/locations/<slug>" -> readable label, e.g. "CISA in UAE". */
+const LOCATION_LABELS: Record<string, string> = Object.fromEntries(
+    locationLinkGroups.flatMap(g => g.links.map(l => [l.href, l.label])),
+);
 
 /**
  * Breadcrumb JSON-LD generation.
@@ -99,10 +107,12 @@ export const generateBreadcrumbSchema = (pathname, baseUrl = BASE_URL) => {
 
         currentUrl = `${currentUrl}/${cleanSegment}`;
 
+        const path = currentUrl.slice(baseUrl.length);
+
         itemListElement.push({
             "@type": "ListItem",
             "position": index + 2,
-            "name": formatSlug(cleanSegment),
+            "name": LOCATION_LABELS[path] ?? formatSlug(cleanSegment),
             "item": currentUrl
         });
     });

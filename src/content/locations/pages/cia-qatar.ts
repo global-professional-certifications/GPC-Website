@@ -320,6 +320,26 @@ const ciaQatar: LocationPageContent = {
             answer: "For a career in internal audit, usually. The 2025 QFMA code asks for highly qualified internal auditors, and Robert Walters' 2026 regional benchmark, which it says is closely comparable for Qatar, puts Head of Internal Audit pay at about QAR 59,500–84,200 a month. CIA training in Qatar is the most direct route to roles like that.",
         },
     ],
+
+    // JSON-LD values (see components/Locations/schema.ts). Batch dates and class
+    // times are not published yet: add them here once confirmed.
+    schema: {
+        datePublished: '2026-12-04',
+        dateModified: '2026-12-08',
+        courseDescription: "CIA course in Qatar from an IIA India Authorized Learning Partner: live weekend classes online, Gleim study material on the 2025 syllabus and a CA, CIA, CISA mentor who guides you through all three exam parts.",
+        audience: "Internal auditors, external auditors moving in-house, and finance, risk and compliance professionals in Qatar",
+        prerequisites: "Set by The IIA: a bachelor's degree with 2 years of internal audit or related experience, or a master's degree with 1 year. Candidates without a degree qualify through an active IAP.",
+        instances: [
+            {
+                key: 'online',
+                name: "CIA Online Live Weekend Batch for Qatar",
+                description: "Live weekend classes online with recorded sessions, Gleim study material on the 2025 syllabus and mentor support.",
+                mode: 'Online',
+                days: ['Saturday', 'Sunday'],
+                timezone: 'Asia/Qatar',
+            },
+        ],
+    },
 };
 
 export default ciaQatar;

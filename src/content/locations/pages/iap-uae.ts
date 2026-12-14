@@ -340,6 +340,26 @@ const iapUae: LocationPageContent = {
             answer: "Whether you pick an online provider or an IAP training institute in UAE with a classroom, check five things: IIA learning-partner status, teaching on the current IAP syllabus, who teaches the live classes, access to recordings and MCQs, and a clear split between IIA fees and the provider's fee. That tells you more than any 'best IAP training provider in UAE' label, and it applies to any IAP certification course UAE institutes advertise.",
         },
     ],
+
+    // JSON-LD values (see components/Locations/schema.ts). Batch dates and class
+    // times are not published yet: add them here once confirmed.
+    schema: {
+        datePublished: '2026-12-04',
+        dateModified: '2026-12-08',
+        courseDescription: "IAP course in UAE from an IIA India Authorized Learning Partner: live weekend classes online, recorded lessons and MCQ practice for The IIA's 125-question entry-level exam, which also counts as CIA Part 1.",
+        audience: "Students, recent graduates and career changers starting out in internal audit in the UAE",
+        prerequisites: "None. The IIA asks for no degree and no work experience, only a valid government-issued photo ID and an approved application.",
+        instances: [
+            {
+                key: 'online',
+                name: "IAP Online Live Weekend Batch for UAE",
+                description: "Live weekend classes online with recorded lessons, PPT notes and MCQs on the GPC LMS, plus mock tests and MCQ discussions.",
+                mode: 'Online',
+                days: ['Saturday', 'Sunday'],
+                timezone: 'Asia/Dubai',
+            },
+        ],
+    },
 };
 
 export default iapUae;

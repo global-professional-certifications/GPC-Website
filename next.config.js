@@ -151,6 +151,20 @@ const nextConfig = {
         return config;
     },
 
+    async redirects() {
+        // The in-person Dubai CISA cohort was dropped (2026-12-14). Its landing
+        // page is disabled (route folders renamed to app/(bare)/_*, see
+        // DubaiCisaLandingPage.tsx); old links, ads and bookmarks land on the
+        // CISA UAE location page instead of a 404. 301 rather than Next's
+        // default 308 for permanent, as agreed with marketing.
+        const cisaUae = '/locations/certified-information-systems-auditor-cisa-uae';
+        return ['/dubai-cisa-cohort', '/cisa-dubai', '/lp/dubai-cisa-cohort'].map(source => ({
+            source,
+            destination: cisaUae,
+            statusCode: 301,
+        }));
+    },
+
     async rewrites() {
         return [
             // Brochure PDFs. These URLs are handed out in marketing material and

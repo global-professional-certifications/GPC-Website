@@ -1,4 +1,4 @@
-import type { LocationPageContent, Table } from './types';
+import type { BriefRule, LocationPageContent, Table } from './types';
 
 /**
  * Checks a location page against the marketing brief's rules. Returns a list
@@ -57,15 +57,19 @@ export function validateLocationPage(p: LocationPageContent): string[] {
         });
     };
 
+    // A page may be excused from specific rules, with a stated reason (see types.ts).
+    const excused = new Set<BriefRule>(p.briefExceptions?.rules ?? []);
+    if (p.briefExceptions && !p.briefExceptions.reason.trim()) errors.push('briefExceptions: needs a reason');
+
     between('hero.h1', words(plain(p.hero.h1)), 8, 10, 'words');
-    between('hero.intro', p.hero.intro.length, 350, 360, 'characters');
+    if (!excused.has('hero.intro')) between('hero.intro', p.hero.intro.length, 350, 360, 'characters');
     between('whatIs.paragraph', words(p.whatIs.paragraph), 20, 25, 'words');
     if (p.fit.bullets.length < 3) errors.push('fit.bullets: needs at least 3 bullet points');
     between('eligibility.intro', words(p.eligibility.intro), 18, 22, 'words (brief: ~20)');
     between('whyNotGeneric.paragraphs', p.whyNotGeneric.paragraphs.length, 2, 4, 'paragraphs');
-    between('accreditation.paragraph', p.accreditation.paragraph.length, 350, 360, 'characters');
+    if (!excused.has('accreditation.paragraph')) between('accreditation.paragraph', p.accreditation.paragraph.length, 350, 360, 'characters');
     exactly('preparation.points', p.preparation.points.length, 6);
-    exactly('whyGpc.points', p.whyGpc.points.length, 6);
+    if (!excused.has('whyGpc.points')) exactly('whyGpc.points', p.whyGpc.points.length, 6);
     between('finalCta.paragraph', p.finalCta.paragraph.length, 160, 170, 'characters');
     exactly('faqs', p.faqs.length, 10);
 
