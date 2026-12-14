@@ -1,5 +1,12 @@
 'use client';
 
+/*
+ * DISABLED 2026-12-14: the in-person Dubai CISA cohort was dropped. This page
+ * is no longer routed (its route folders are app/(bare)/_dubai-cisa-cohort,
+ * _cisa-dubai and lp/_dubai-cisa-cohort) and the old URLs 301 to the CISA UAE
+ * location page (next.config.js). Kept, not deleted, in case it returns.
+ */
+
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from '../routing';
 import logo from '../../assets/navbar/gpc-navbar-logo.webp';

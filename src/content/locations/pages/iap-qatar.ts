@@ -339,6 +339,26 @@ const iapQatar: LocationPageContent = {
             answer: "Whether you compare online options or an IAP training institute in Qatar, check IIA learning-partner status, teaching on the current syllabus, who leads live classes, access to recordings and MCQs, and a clear split between IIA fees and the provider's fee. That says more than a 'best IAP training provider in Qatar' label, and it applies to any IAP certification course Qatar institutes offer.",
         },
     ],
+
+    // JSON-LD values (see components/Locations/schema.ts). Batch dates and class
+    // times are not published yet: add them here once confirmed.
+    schema: {
+        datePublished: '2026-12-04',
+        dateModified: '2026-12-08',
+        courseDescription: "IAP course in Qatar from an IIA India Authorized Learning Partner: live weekend classes online, recorded lessons and MCQ practice for The IIA's 125-question entry-level exam, which also counts as CIA Part 1.",
+        audience: "Students, recent graduates and career changers starting out in internal audit in Qatar",
+        prerequisites: "None. The IIA asks for no degree and no work experience, only a valid government-issued photo ID and an approved application.",
+        instances: [
+            {
+                key: 'online',
+                name: "IAP Online Live Weekend Batch for Qatar",
+                description: "Live weekend classes online with recorded lessons, PPT notes and MCQs on the GPC LMS, plus mock tests and MCQ discussions.",
+                mode: 'Online',
+                days: ['Saturday', 'Sunday'],
+                timezone: 'Asia/Qatar',
+            },
+        ],
+    },
 };
 
 export default iapQatar;

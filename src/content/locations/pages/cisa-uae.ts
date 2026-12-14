@@ -34,7 +34,7 @@ import type { LocationPageContent } from '../types';
  *    UAE e-invoicing timeline (MoF, July 2026).
  *  - Cooper Fitch UAE Salary Guide 2025 (the 2026/2027 PDFs are not openly
  *    downloadable).
- * GPC claims (ISACA ATO, Dubai in-person cohort, weekend live classes, LMS,
+ * GPC claims (ISACA ATO, weekend live classes, LMS,
  * mentor credentials, 1,500+ professionals, 2–3 months typical study time)
  * come from Cisa.tsx, CisaEnrolmentLandingPage.tsx, DubaiCisaLandingPage.tsx,
  * ISACAAccreditationSection.tsx and MentorShowcase.tsx.
@@ -52,7 +52,7 @@ const cisaUae: LocationPageContent = {
 
     seo: {
         title: 'CISA Course in UAE | CISA Training, Fees & Exam Prep | GPC',
-        description: 'CISA course in UAE from an ISACA Accredited Training Organization: weekend live classes or a Dubai cohort, ISACA fees in AED, eligibility, IT audit salaries and exam guidance.',
+        description: 'CISA course in UAE from an ISACA Accredited Training Organization: weekend live classes, ISACA fees in AED, eligibility, IT audit salaries and exam guidance.',
         keywords: [
             'CISA course in UAE',
             'CISA training in UAE',
@@ -70,7 +70,7 @@ const cisaUae: LocationPageContent = {
 
     hero: {
         h1: '*CISA Course in UAE* for IT Audit and Cyber Professionals',
-        intro: 'New Central Bank resilience rules, Dubai ISR reviews and cloud migrations keep UAE IT auditors stretched. Our CISA course in UAE fits around that work: live weekend classes online or an in-person cohort in Dubai, all five ISACA domains taught by a CISA-qualified mentor, and help to plan your exam at a PSI test centre or by remote proctoring from home.',
+        intro: 'New Central Bank resilience rules, Dubai ISR reviews and cloud migrations keep UAE IT auditors stretched. Our CISA course in UAE fits around that work: live weekend classes online, all five ISACA domains taught by a CISA-qualified mentor, and help to plan your exam at a PSI test centre or by remote proctoring from home.',
         cta: 'Talk to a CISA Advisor',
     },
 
@@ -121,7 +121,7 @@ const cisaUae: LocationPageContent = {
 
     accreditation: {
         heading: 'How GPC Works with *ISACA*',
-        paragraph: 'Global Professional Certifications is an ISACA Accredited Training Organization (ATO), recognised for CISA training aligned with ISACA\'s standards. Our in-person Dubai cohort includes the latest digital ISACA CISA Review Book and Question Bank plus a CISA exam voucher, and our online learners get recorded sessions, PPT notes and practice MCQs on our LMS.',
+        paragraph: 'Global Professional Certifications is an ISACA Accredited Training Organization (ATO), recognised for CISA training aligned with ISACA\'s standards. Our online learners get recorded sessions, PPT notes and practice MCQs on our LMS.',
         whyItMatters: 'Why it matters: an accredited provider is expected to keep its teaching aligned with ISACA\'s standards, and the official review book and question bank come from the body that sets the exam. That alignment is the first thing to check in any CISA training institute in UAE, because it decides whether your limited study hours go to tested content or to outdated notes.',
     },
 
@@ -291,7 +291,7 @@ const cisaUae: LocationPageContent = {
         points: [
             { title: 'ISACA Accredited Training Organization', text: 'ISACA recognises GPC as an ATO, reflecting our commitment to CISA training aligned with ISACA\'s standards.' },
             { title: 'Mentor-led live classes', text: 'Learn from Arpit Garg (CA, CIA, CISA), who has mentored 1,500+ professionals over 6+ years, and ask questions as you go.' },
-            { title: 'Online or in Dubai', text: 'Choose CISA online training in UAE on weekends, or our in-person Dubai cohort of five intensive weekday sessions for a limited group of 25.' },
+            { title: 'Online', text: 'Choose CISA online training in UAE on weekends.' },
             { title: 'Built for working professionals', text: 'Live weekend sessions with recordings, PPT notes and MCQs on our LMS let you catch up when audit fieldwork runs late.' },
             { title: 'Frameworks you already use', text: 'Classes connect the domains to COBIT, ISO 27001, NIST and real audit case studies, not just exam theory.' },
             { title: 'Support after the classes', text: 'Our mentor stays with you through mock exam reviews and advice on your ISACA experience application.' },
@@ -300,7 +300,7 @@ const cisaUae: LocationPageContent = {
 
     enquiry: {
         heading: 'Enquire About the *CISA Course* in UAE',
-        paragraph: 'Tell us your role and experience, and we will share upcoming batch and Dubai cohort dates, the programme fee and a study plan for your CISA training in UAE.',
+        paragraph: 'Tell us your role and experience, and we will share upcoming batch dates, the programme fee and a study plan for your CISA training in UAE.',
     },
 
     testimonials: {
@@ -325,7 +325,7 @@ const cisaUae: LocationPageContent = {
         },
         {
             question: 'What are the CISA course fees in UAE at GPC?',
-            answer: 'Our fee depends on whether you join the online weekend batch or the in-person Dubai cohort, which includes ISACA study materials and an exam voucher. Our advisors share the current CISA course fees in UAE and exactly what is included; use the Get Started button to request them.',
+            answer: 'Our fee depends on the online weekend batch you join. Our advisors share the current CISA course fees in UAE and exactly what is included; use the Get Started button to request them.',
         },
         {
             question: 'Can I take the CISA exam online from the UAE?',
@@ -333,7 +333,7 @@ const cisaUae: LocationPageContent = {
         },
         {
             question: 'Is there an online CISA course UAE professionals can follow on weekends?',
-            answer: 'Yes. Our online CISA course UAE learners join runs as live weekend classes with LMS recordings, which suits the Saturday–Sunday weekend. If you prefer a classroom, ask about our in-person Dubai cohort.',
+            answer: 'Yes. Our online CISA course UAE learners join runs as live weekend classes with LMS recordings, which suits the Saturday–Sunday weekend.',
         },
         {
             question: 'Is the CISA exam available in Arabic?',
@@ -357,10 +357,12 @@ const cisaUae: LocationPageContent = {
         },
     ],
 
-    // From the marketing schema brief for this page. Batch dates, class times and the
-    // Dubai venue were placeholders in the brief: add them here once confirmed.
+    // From the marketing schema brief for this page: online classes only (the in-person
+    // Dubai cohort was dropped 2026-12-14). Add batch dates and class times once confirmed.
     schema: {
-        courseDescription: 'CISA course in UAE from an ISACA Accredited Training Organization: live weekend classes online or an in-person cohort in Dubai, all five ISACA domains taught by a CISA-qualified mentor, with support to plan your exam.',
+        datePublished: '2026-12-04',
+        dateModified: '2026-12-14',
+        courseDescription: 'CISA course in UAE from an ISACA Accredited Training Organization: live weekend classes online, all five ISACA domains taught by a CISA-qualified mentor, with support to plan your exam.',
         audience: 'IT auditors, technology risk, cyber security and GRC professionals in the UAE',
         prerequisites: 'None to sit the exam. CISA certification requires 5 years of relevant IS audit, control, assurance or security experience, of which up to 3 years can be waived.',
         instances: [
@@ -372,17 +374,13 @@ const cisaUae: LocationPageContent = {
                 days: ['Saturday', 'Sunday'],
                 timezone: 'Asia/Dubai',
             },
-            {
-                key: 'dubai',
-                name: 'CISA In-Person Dubai Cohort',
-                description: 'Five intensive weekday sessions for a limited group of 25, including the digital ISACA CISA Review Book, Question Bank and a CISA exam voucher.',
-                mode: 'Onsite',
-                sessions: 5,
-                capacity: 25,
-                timezone: 'Asia/Dubai',
-                venue: { locality: 'Dubai', country: 'AE' },
-            },
         ],
+    },
+
+    // Visible copy is fixed by marketing; see types.ts.
+    briefExceptions: {
+        rules: ['hero.intro', 'accreditation.paragraph'],
+        reason: "The in-person Dubai cohort was dropped (2026-12-14). Its wording was removed and the visible copy cannot be rewritten, so this text is shorter than the brief asks.",
     },
 };
 

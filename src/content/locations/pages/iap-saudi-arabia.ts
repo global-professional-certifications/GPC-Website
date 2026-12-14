@@ -340,6 +340,26 @@ const iapSaudiArabia: LocationPageContent = {
             answer: "Whether you compare online programmes or a classroom IAP training institute in Saudi Arabia, check IIA learning-partner status, teaching on the current syllabus, who leads the live classes, access to recordings and MCQs, and a clear split of IIA and provider fees. That matters more than any 'best IAP training provider in Saudi Arabia' label, and it applies to every IAP certification course Saudi Arabia institutes offer.",
         },
     ],
+
+    // JSON-LD values (see components/Locations/schema.ts). Batch dates and class
+    // times are not published yet: add them here once confirmed.
+    schema: {
+        datePublished: '2026-12-04',
+        dateModified: '2026-12-08',
+        courseDescription: "IAP course in Saudi Arabia from an IIA India Authorized Learning Partner: live weekend classes online, recorded lessons and MCQ practice for The IIA's 125-question entry-level exam, which also counts as CIA Part 1.",
+        audience: "Students, recent graduates and career changers starting out in internal audit in Saudi Arabia",
+        prerequisites: "None. The IIA asks for no degree and no work experience, only a valid government-issued photo ID and an approved application.",
+        instances: [
+            {
+                key: 'online',
+                name: "IAP Online Live Weekend Batch for Saudi Arabia",
+                description: "Live weekend classes online with recorded lessons, PPT notes and MCQs on the GPC LMS, plus mock tests and MCQ discussions.",
+                mode: 'Online',
+                days: ['Saturday', 'Sunday'],
+                timezone: 'Asia/Riyadh',
+            },
+        ],
+    },
 };
 
 export default iapSaudiArabia;

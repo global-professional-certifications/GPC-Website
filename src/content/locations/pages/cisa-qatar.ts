@@ -31,7 +31,7 @@ import type { LocationPageContent } from '../types';
  * Dropped as unverified: the 2018 QCB Technology Risks circular details
  * (vendor source only) and PSI test-centre availability in Doha (candidates
  * are told to check PSI's scheduler).
- * GPC claims (ISACA ATO, Dubai-only in-person cohort, weekend live classes,
+ * GPC claims (ISACA ATO, weekend live classes,
  * LMS, Arpit Garg, 1,500+ professionals, 2–3 months typical study time, QNB
  * learner testimonial) come from content already on this site. No GPC office
  * in Qatar is claimed.
@@ -120,7 +120,7 @@ const cisaQatar: LocationPageContent = {
 
     accreditation: {
         heading: 'GPC and *ISACA*: Our Accreditation',
-        paragraph: 'Global Professional Certifications is an ISACA Accredited Training Organization (ATO), recognised for CISA training aligned with ISACA standards. Learners in Qatar join our live online weekend batches and get recorded sessions, PPT notes and practice MCQs on our LMS. Our in-person cohort runs in Dubai and includes ISACA study materials and an exam voucher.',
+        paragraph: 'Global Professional Certifications is an ISACA Accredited Training Organization (ATO), recognised for CISA training aligned with ISACA standards. Learners in Qatar join our live online weekend batches and get recorded sessions, PPT notes and practice MCQs on our LMS.',
         whyItMatters: 'Why it matters: an accredited provider is expected to keep its teaching in step with what ISACA examines. Before you sign up with any CISA training institute in Qatar, ask whether it is an ISACA ATO and whether it teaches the August 2024 content outline. Those two answers decide whether your study hours go to tested material.',
     },
 
@@ -293,7 +293,7 @@ const cisaQatar: LocationPageContent = {
         points: [
             { title: 'ISACA-accredited training', text: 'GPC is an ISACA Accredited Training Organization, so our CISA teaching is held to ISACA\'s standards.' },
             { title: 'A mentor who holds the CISA', text: 'Arpit Garg (CA, CIA, CISA) leads the classes and has mentored 1,500+ professionals over 6+ years.' },
-            { title: 'Live online from Doha', text: 'Join CISA online training in Qatar through live weekend classes; learners who prefer a classroom can travel for our Dubai cohort.' },
+            { title: 'Live online from Doha', text: 'Join CISA online training in Qatar through live weekend classes.' },
             { title: 'Recordings for busy weeks', text: 'Recorded sessions, PPT notes and MCQs on the LMS let you catch up when an audit or go-live runs late.' },
             { title: 'Frameworks you will use', text: 'Domains are taught through COBIT, ISO 27001, NIST and audit cases, so the learning carries into NIA and QCB work.' },
             { title: 'Support beyond the classes', text: 'Your mentor helps with mock exam reviews and with preparing your ISACA experience application after you pass.' },
@@ -327,7 +327,7 @@ const cisaQatar: LocationPageContent = {
         },
         {
             question: 'How much are the CISA course fees in Qatar at GPC?',
-            answer: 'It depends on whether you join an online weekend batch or travel for the Dubai cohort, which includes ISACA materials and an exam voucher. Our advisors share the current CISA course fees in Qatar and what is included; use the Get Started button to ask.',
+            answer: 'It depends on the online weekend batch you join. Our advisors share the current CISA course fees in Qatar and what is included; use the Get Started button to ask.',
         },
         {
             question: 'Can I sit the CISA exam from home in Qatar?',
@@ -359,9 +359,11 @@ const cisaQatar: LocationPageContent = {
         },
     ],
 
-    // Same schema as cisa-uae.ts (marketing brief), for Qatar. No Dubai cohort instance:
-    // the in-person cohort is a UAE offering. Add batch dates and class times once confirmed.
+    // Same schema as cisa-uae.ts (marketing brief), for Qatar: online classes only (the
+    // in-person Dubai cohort was dropped 2026-12-14). Add batch dates and class times once confirmed.
     schema: {
+        datePublished: '2026-12-04',
+        dateModified: '2026-12-14',
         courseDescription: 'CISA course in Qatar from an ISACA Accredited Training Organization: live weekend classes online, all five ISACA domains taught by a CISA-qualified mentor, with support to plan your exam.',
         audience: 'IT auditors, technology risk, cyber security and GRC professionals in Qatar',
         prerequisites: 'None to sit the exam. CISA certification requires 5 years of relevant IS audit, control, assurance or security experience, of which up to 3 years can be waived.',
@@ -375,6 +377,12 @@ const cisaQatar: LocationPageContent = {
                 timezone: 'Asia/Qatar',
             },
         ],
+    },
+
+    // Visible copy is fixed by marketing; see types.ts.
+    briefExceptions: {
+        rules: ['accreditation.paragraph'],
+        reason: "The in-person Dubai cohort was dropped (2026-12-14). Its wording was removed and the visible copy cannot be rewritten, so this text is shorter than the brief asks.",
     },
 };
 
