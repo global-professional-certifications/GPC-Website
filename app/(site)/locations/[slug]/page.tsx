@@ -9,7 +9,7 @@ import type { CmsList } from '../../../../src/types/cms';
 
 /*
  * /locations/<slug>: course landing pages per country (CIA/CISA/IAP in the
- * Middle East). Content lives in src/content/locations; only the slugs listed
+ * Middle East, UK, Ireland, USA and Canada). Content lives in src/content/locations; only the slugs listed
  * there exist, everything else 404s.
  */
 
